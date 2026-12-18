@@ -10,9 +10,11 @@ Even without a prompt, a timestamp, model, usage amount, source fingerprint or s
 
 Keep inputs and output folders outside this checkout. Ignore rules reduce accidents but do not remove files already tracked. Use the synthetic fixtures when reporting a bug. If a credential was shared, revoke or rotate it at its provider and alert the maintainer privately without repeating the value.
 
+The public benchmark needs no provider connection. Only an adapter you supply can send requests to providers. Keep registered plans, local traces, journals, reviewer packets, private mapping files and human grades outside the checkout. The public replay includes only the reviewed simulation summary.
+
 ## What ships?
 
-The public summary contains numerical study and workflow totals, uncertainty estimates and diagnostic counts. The two approved JSON files are the aggregate table and fictional examples. The source archive excludes all local evidence. Its builder uses an explicit file list, verifies both data files by digest, rejects links and checks for common disclosure patterns. A scan cannot detect every sensitive string. Inspect all new text and data before distribution.
+The public summary contains numerical study and workflow totals, uncertainty estimates and diagnostic counts. The three approved JSON files are the historical aggregate table, fictional examples and simulated scorecard. The source archive excludes all local evidence. Its builder uses an explicit file list, verifies all three data files by digest, rejects links and checks for common disclosure patterns. A scan cannot detect every sensitive string. Inspect all new text and data before distribution.
 
 To prepare a clean source tree, run `python3 -B tools/release.py --zip /path/outside/checkout/tokenmaxx.zip` with a new destination. Inspect the archive before sharing. The builder preserves the local working directory. Publish only from a clean export.
 

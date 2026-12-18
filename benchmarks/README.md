@@ -1,5 +1,7 @@
 # Run a benchmark offline
 
+For the current six-route benchmark, start with the [Token Cup protocol](protocol.md). The commands below cover earlier fixtures and the original ten studies.
+
 The public runner exports prompts and grades responses. It never contacts a provider. From the checkout, run
 
 ```sh

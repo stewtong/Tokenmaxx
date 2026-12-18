@@ -26,11 +26,19 @@ const publicDemo=(()=>{
  const signed=n=>(n>0?'+':'')+n;
  const result=k=>{const s=data.studies[k];return s.primary||s.selected_in_sample||s.solo};
  const command='uvx --from git+https://github.com/stewtong/Tokenmaxx tokenmaxx';
+ const protocol=repo+'/blob/main/benchmarks/protocol.md';
+ const tab=()=>['#replay','#rules'].includes(location.hash)?location.hash.slice(1):'cup';
+ const tabs=()=>'<div class="cupTabs" role="group" aria-label="Evidence">'+[['cup','Published studies'],['replay','Public replay'],['rules','Award rules']].map(([id,name])=>'<a href="#'+id+'" '+(tab()===id?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</div>';
  const title=k=>({language:'Format check',cross:'Sol review',semantic:'Self-review',selective:'Selective',guarded:'Guarded'})[k]||studies[k][0];
  const count=()=>sum(open,k=>data.studies[k].tasks);
  const lost=()=>open.filter(k=>passes(result(k))<0).length;
  function setup(type){
   const install=type==='install';
+  if(type==='replay'){
+   const cmd=command.replace('Tokenmaxx tokenmaxx','Tokenmaxx@v0.3.0 tokenmaxx')+' benchmark';
+   modal('Reproduce the public simulation','<p>Run with uv and Git. The example generates the same 500 tasks and 3,000 scripted calls locally, then scores all six routes. It makes no inference requests.</p><div class="cmd"><code id="command">'+cmd+'</code><button id="copy">Copy</button></div><p>Append <code>--export ../cup-example</code> to save the plan, call records and scorecard in a new directory.</p><a class="action" href="'+protocol+'">Read the protocol'+icon('right')+'</a>');
+   wireCopy(cmd);return;
+  }
   const code=command+(install?'':' cup');
   const details=install?'<p>Run this in a terminal with uv and Git on macOS or Linux. It reads recent local Codex usage and opens a private report. Without sessions, you get a fictional Cup example.</p>':
    '<p>Run this with uv and Git to open a scored example and create pairs.csv locally. Each task needs two USD costs, two pass grades (0 or 1) and two times in milliseconds.</p>';
@@ -39,6 +47,9 @@ const publicDemo=(()=>{
    (install?'<p>Claude Code, Cursor and OpenCode users can choose an export file instead. Add <code>--no-open</code> for a terminal-only run.</p>':
    '<p>Replace the example rows with your results. Run the command again with the file path after <code>cup</code>. Include checks, retries and fallback in each total.</p>')+
    '<p>Only the app download needs a connection. Your data stays on your machine.</p><a class="action" href="'+repo+'#run-locally">Installation and examples'+icon('right')+'</a>');
+  wireCopy(code);
+ }
+ function wireCopy(code){
   $('copy').onclick=async()=>{
    try{await navigator.clipboard.writeText(code);$('copy').textContent='Copied'}
    catch{const r=document.createRange();r.selectNodeContents($('command'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Selected'}
@@ -47,11 +58,15 @@ const publicDemo=(()=>{
  function decorate(){
   const inCup=view==='cup', meta=document.querySelector('.heading .meta');
   if(inCup){
-   meta.textContent=count()+' open-ended tasks. Astra alone passed more tasks in '+lost()+' of '+open.length+' studies.';
+   meta.textContent=tab()==='rules'?'Version 0.3.0 applies to newly registered comparisons.':tab()==='replay'?'Offline simulation with scripted answers, usage and timing.':count()+' open-ended tasks. Astra alone passed more tasks in '+lost()+' of '+open.length+' studies.';
    document.querySelector('.heading').insertAdjacentHTML('beforeend','<div class="join"><button class="outline" data-join="cup">Run your own Cup</button><button class="install" data-join="install">Install locally'+icon('right')+'</button></div>');
    for(const btn of document.querySelectorAll('[data-join]'))btn.onclick=()=>setup(btn.dataset.join);
+   if(tab()!=='cup')for(const t of document.querySelectorAll('#screen table')){
+    t.classList.add('mobileRows');
+    for(const r of t.tBodies[0].rows)for(const cell of r.cells)cell.dataset.label=t.tHead.rows[0].cells[cell.cellIndex].textContent;
+   }
   }else meta.textContent='Synthetic usage · '+meta.textContent;
-  $('source').textContent=inCup?'Research':'Demo';
+  $('source').textContent=inCup?(tab()==='replay'?'Simulation':tab()==='rules'?'v0.3.0':'Research'):'Demo';
   $('coverage').textContent='About the data';
   $('source').onclick=$('coverage').onclick=()=>modal('About the data','<p>Usage charts show fictional sessions at illustrative rates. Token Cup shows the published experiment totals, including a synthetic pilot. Dates filter usage only.</p><p>Public rates include the Token Factory Flash 1017 proxy for dedicated DSV4.1. Costs exclude infrastructure, subscriptions and offline grading.</p><a class="action" href="'+archive+'methodology.md">Study methods'+icon('right')+'</a>');
   $('foot').innerHTML='<a href="'+repo+'">Tokenmaxx on GitHub</a>';
@@ -68,7 +83,7 @@ const publicDemo=(()=>{
  }
  function hero(c,d){
   const a=c.astra,r=c.route,s=saving(c),p=passes(c),t=delta(c),n=d.tasks*d.repeats;
-  const status=open.includes(current)?'No Cup awarded':current==='pilot'?'Synthetic pilot':current==='field'?'In-sample selection':current==='verified'?'Exact answers':'Matched comparison';
+  const status=data.ceiling[current]&&!data.ceiling[current].possible?'Original Cup out of reach':open.includes(current)?'Original comparison':current==='pilot'?'Synthetic pilot':current==='field'?'In-sample selection':current==='verified'?'Exact answers':'Matched comparison';
   const options=Object.keys(studies).map(k=>'<option value="'+k+'" '+(k===current?'selected':'')+'>'+title(k)+'</option>').join('');
   const spend=usd(Math.abs(a.cost-r.cost))+(s>=0?' saved':' extra');
   const quality=p===0?'Equal passes':Math.abs(p)+(p<0?' fewer passes':' more passes');
@@ -78,38 +93,75 @@ const publicDemo=(()=>{
   const f=d.fallbacks,max=Math.max(a.cost,r.cost);
   const parts=f?[[f.firstCost,0,'First calls'],[d.reviewer?.cost||0,1,'Review'],[f.extraCost,2,'Fallback']].filter(([v])=>v):[[r.cost,0,'Route']];
   return '<section class="hero race"><div class="raceTop"><span class="gold">'+icon('cup')+status+'</span><label>Study <select id="study">'+options+'</select></label></div>'+
-   '<div class="raceBody"><div class="lead"><h2>'+(current==='language'?'DSV4.1 with format checks':title(current))+' vs Astra alone</h2><strong>'+pct(Math.abs(s),1)+(s<0?' higher cost':' savings')+'</strong><p>'+spend+' across '+n+' pairs at public token rates</p></div>'+
-   '<div class="bars">'+bar('Astra alone',a.cost,max,[[a.cost,3]])+bar(title(current),r.cost,max,parts)+
-   (f?'<div class="costKey">'+parts.map(([v,i,label])=>'<span><i class="part'+i+'"></i>'+label+' '+usd(v)+'</span>').join('')+'</div>':'')+'</div></div>'+
-   '<div class="raceMetrics">'+metric('Quality',quality,r.correct+' vs '+a.correct+' out of '+n,p<0?'loss':'')+
-   metric('Time at p90',speed,seconds(r.p90)+' vs '+seconds(a.p90),t>0?'loss':'')+
-   metric('Savings interval',c.savings95?c.savings95.map(x=>pct(x,1)).join(' to '):'Unreported',c.savings95?'95% interval across matched tasks':'Exploratory comparison','')+'</div></section>';
+   '<h2 class="versus">'+(current==='language'?'DSV4.1 with format checks':title(current))+' vs Astra alone</h2>'+
+   '<div class="raceMetrics">'+metric('Estimated token cost',pct(Math.abs(s),1)+(s<0?' higher cost':' savings'),spend+' at public rates',s<0?'loss':'')+
+   metric('Answers passing review',quality,r.correct+' vs '+a.correct+' out of '+n,p<0?'loss':'')+
+   metric('Response time at p90',speed,seconds(r.p90)+' vs '+seconds(a.p90),t>0?'loss':'')+'</div>'+
+   '<div class="priceFoot"><div class="bars">'+bar('Astra alone',a.cost,max,[[a.cost,3]])+bar(title(current),r.cost,max,parts)+'</div>'+
+   '<div class="evidenceNote"><b>'+(c.savings95?'95% savings interval from '+c.savings95.map(x=>pct(x,1)).join(' to '):'Exploratory comparison')+'</b>'+
+   (f?'<div class="costKey">'+parts.map(([v,i,label])=>'<span><i class="part'+i+'"></i>'+label+' '+usd(v)+'</span>').join('')+'</div>':'')+
+   (data.ceiling[current]?'<a href="#rules">Why a perfect score could not win'+icon('right')+'</a>':'')+'</div></div></section>';
  }
  function summary(){
   const order=[...open].sort((a,b)=>saving(result(b))-saving(result(a)));
   const rows=order.map((k,i)=>{
    const c=result(k),s=saving(c),t=delta(c),p=passes(c);
-   return '<tr class="'+(current===k?'chosen':'')+'"><td><button class="studyLink" data-study="'+k+'" aria-pressed="'+(current===k)+'"><span class="rank">'+(i+1)+'</span>'+title(k)+'</button></td>'+
+   return '<tr class="'+(current===k?'chosen':'')+'"><td><button class="studyLink" data-study="'+k+'" aria-pressed="'+(current===k)+'">'+title(k)+'</button></td>'+
     '<td><div class="mini"><b>'+pct(s,1)+'</b><div><i style="width:'+100*Math.abs(s)+'%;background:var(--'+(s<0?'warn':'b')+')"></i></div></div></td>'+
     '<td class="lost">'+signed(p)+'<span class="pair"> ('+c.route.correct+' vs '+c.astra.correct+')</span></td>'+
     '<td>'+(t>0?'+':'')+seconds(t)+'</td><td class="reason">'+(p<0?'Fewer passes':'Review')+(t>0?' and slower':'')+'</td></tr>';
   }).join('');
-  return '<section class="box standings">'+cap('Savings leaderboard','<span class="mut">Select a route to see its study</span>')+
-   '<div class="table"><table><thead><tr><th>Route</th><th>Savings</th><th>Passes</th><th>p90 time</th><th class="reason">Why it missed the Cup</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-   '<p class="explain">Each route faced Astra on a different sample of '+data.studies.language.tasks+' tasks. Rankings compare estimated savings across studies. A positive time change means slower.</p></section>';
+  return '<section class="box standings">'+cap('Savings by study','<span class="mut">Different task samples · Select a route</span>')+
+   '<div class="table"><table><thead><tr><th>Route</th><th>Savings</th><th>Passes</th><th>p90 time</th><th class="reason">Observed tradeoff</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+   '<p class="explain">Each route faced Astra on a different sample of '+data.studies.language.tasks+' tasks. Compare each route with its own control. A positive time change means slower.</p></section>';
  }
  function detail(d){
   if(!d.workflows)return '';
   const rows=Object.entries(d.workflows).map(([k,c])=>[groups[k],c.observations,pct(saving(c),1),c.route.correct+' / '+c.astra.correct,(delta(c)>0?'+':'')+seconds(delta(c))]);
   return '<section class="box">'+cap(studies[current][0]+' by workflow')+table(['Workflow','Pairs','Savings','Passes vs Astra','p90 change'],rows)+'</section>';
  }
+ const routes={draft:'DSV4.1 alone',format:'Format check',self:'DSV4.1 review',sol:'Sol review',astra:'Astra review'};
+ function replay(){
+  const d=data.replay;
+  const runs=Object.entries(routes).map(([k,label])=>{
+   const r=d.results[k],a=r.direct,b=r.candidate,miss=Object.keys(r.checks).filter(key=>!r.checks[key]);
+   return '<tr><td>'+label+'</td><td>'+pct(r.savings,1)+'</td><td>'+b.passed+' vs '+a.passed+'</td><td>'+signed(r.p90_change)+' ms</td><td>'+r.fallbacks+'</td><td>'+miss.join(', ')+'</td></tr>';
+  }).join('');
+  const bounds=Object.entries(routes).map(([k,name])=>{
+   const r=d.results[k];
+   return [name,pct(r.lower,1),pct(r.quality.upper,1),pct(r.completion.upper,1),signed(r.upper_ms)+' ms',r.attempts,usd(r.candidate.cost)];
+  });
+  return '<section class="hero race sim"><div><span class="gold">'+icon('cup')+'Simulation · No awards</span><h2>Six routes, one task set</h2><p>All five alternatives share the same drafts and direct Astra baseline. Scripted mistakes, costs and delays show how the checks work. These figures cannot predict model performance.</p></div><button class="outline" data-setup="replay">Reproduce locally'+icon('right')+'</button></section>'+
+    '<section class="box">'+cap('500 identical tasks per route','<a class="action" href="#rules">See award rules'+icon('right')+'</a>')+
+    '<div class="table"><table><thead><tr><th>Simulated route</th><th>Savings</th><th>Passes vs Astra</th><th>p90 change</th><th>Fallbacks</th><th>Failed checks</th></tr></thead><tbody>'+runs+'</tbody></table></div>'+
+    '<p class="explain">Each task has an exact answer. Two checks must agree on the key before scoring. Negative time means faster. All rates use the public price snapshot.</p></section>'+
+    '<section class="box">'+cap('One-sided 99% bounds')+table(['Route','Min. savings','Max. lost passes','Max. lost completions','Max. p90 change','Calls','Total cost'],bounds)+
+    '<p class="explain">Each bound describes one comparison. Check the full scorecard for exact values before rounding. The reference route costs '+usd(d.results.draft.direct.cost)+' across '+d.direct_attempts+' calls.</p></section>'+
+    '<section class="box pad"><h2>Check the replay</h2><p>Run <code>tokenmaxx benchmark</code> locally. Compare the printed plan digest with this registered example.</p><code class="fingerprint">'+d.plan+'</code><p><a class="action" href="'+protocol+'">Reproduction guide'+icon('right')+'</a></p></section>';
+ }
+ function rules(){
+  const p=data.replay.policy;
+  const rows=open.map(k=>{
+   const c=data.ceiling[k];
+   return [title(k),c.accuracy.lost,c.accuracy.gained,c.accuracy.best_p.toFixed(2),c.completion.best_p.toFixed(2),c.possible?'Possible':'Impossible'];
+  });
+  return '<section class="box pad rules"><h2>Token Cup</h2><p>Each new comparison uses '+p.tasks+' tasks. A route must clear all five checks. Ties can qualify when the sample rules out a meaningful loss.</p>'+
+   row('Savings lower bound','Above '+pct(p.savings_target,1))+row('Baseline passes, candidate fails','Upper bound below '+pct(p.loss_limit,1))+row('Baseline finishes, candidate does not','Upper bound below '+pct(p.incomplete_limit,1))+row('p90 time change','Upper bound at most '+p.p90_limit_ms+' ms')+row('Critical errors','Zero on both sides')+
+   '<p>Each check uses a one-sided 99% bound where applicable. Lost passes count even if the candidate solves other tasks that Astra missed.</p><h2>Performance Cup</h2><p>The higher award requires every Token Cup check, a statistically supported increase in passes and a p90 change whose upper bound is below zero.</p><a class="action" href="'+protocol+'">Read the scoring protocol'+icon('right')+'</a></section>'+
+   '<section class="box">'+cap('Why the original Cup was out of reach')+
+   '<p class="explain">The original five studies required improvement in both pass count and completion with p below 0.05. Even a perfect candidate could not clear either test. The table shows the lowest attainable p-values against each original baseline.</p>'+
+   table(['Study','Lost passes','Gained passes','Best p for quality','Best p for completion','Original Cup'],rows)+
+   '<p class="explain">The published results retain their original rules. These checks use public counts. Private answers cannot be regraded from the totals.</p></section>';
+ }
  function cup(){
+  if(tab()==='replay')return tabs()+replay();
+  if(tab()==='rules')return tabs()+rules();
   const d=data.studies[current], c=result(current);
   const context='<section class="box pad"><h2>'+studies[current][0]+' study</h2><p>'+studies[current][1]+' '+d.tasks+' tasks. '+(d.fallbacks?d.fallbacks.fallbacks+' Astra fallback'+(d.fallbacks.fallbacks===1?'':'s')+'. ':'')+(d.repeats>1?'Two runs per task. ':'')+'</p>'+
    (c.p90_change95_ms?'<p>The 95% interval for the p90 change runs from '+c.p90_change95_ms.map(seconds).join(' to ')+'. '+(c.accuracy?'The 95% upper bound for a pass by Astra alone is '+pct(c.accuracy.upper,1)+'.':'')+'</p>':'')+
    '<a class="action" href="'+archive+'results/README.md">All ten studies and secondary comparisons'+icon('right')+'</a></section>';
-  return hero(c,d)+summary()+context+detail(d)+
-   '<div class="box pad"><h2>What earns a Cup?</h2><p>For open-ended work, savings must clear the registered target, with statistical support for quality and completion, no p90 slowdown and no critical errors. Equal pass counts alone cannot establish parity. One AI grader reviewed answers without seeing the route.</p><p>Estimates include all attempts at public token rates. Dedicated DSV4.1 uses Flash 1017 pricing as a proxy. Actual bills can differ. The p90 time is how long it took to finish 90% of responses, including checks and fallback.</p><a class="action" href="'+archive+'methodology.md">Read the award rules'+icon('right')+'</a></div>';
+  return tabs()+hero(c,d)+summary()+context+detail(d)+
+   '<div class="box pad"><h2>Original study design</h2><p>One AI grader reviewed open-ended answers without seeing the route. The original award required evidence of better quality and completion. <a class="action" href="#rules">Compare the rules</a></p><p>Estimates include all attempts at public token rates. Dedicated DSV4.1 uses Flash 1017 pricing as a proxy. Actual bills can differ. The p90 time is how long it took to finish 90% of responses, including checks and fallback.</p><a class="action" href="'+archive+'methodology.md">Read the award rules'+icon('right')+'</a></div>';
  }
  function change(id,value,jump=false){
   if(id!=='study'||!Object.hasOwn(studies,value))return false;

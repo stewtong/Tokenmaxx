@@ -1,12 +1,24 @@
 # Tokenmaxx
 
-Compare what two AI workflows cost, how many answers pass review and how long you wait. **Token Cup** puts all three on one leaderboard. The local dashboard runs offline and keeps your usage on your machine.
+[![Offline checks](https://github.com/stewtong/Tokenmaxx/actions/workflows/check.yml/badge.svg)](https://github.com/stewtong/Tokenmaxx/actions/workflows/check.yml) [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[Explore Token Cup](https://stewtong.github.io/Tokenmaxx/#cup) · [Try the synthetic dashboard](https://stewtong.github.io/Tokenmaxx/#overview) · [Read the ten studies](research/results/README.md)
+**Measure the cost of a passing answer.** Tokenmaxx compares model routing strategies on matched tasks, including the cost of reviews, retries and fallback. Its local dashboard shows estimated savings alongside quality and p90 response time. It evaluates routes offline. Your inference client handles live traffic.
 
-[![Token Cup showing 94.7% estimated savings, 16 fewer passes and a 3.13 second improvement in p90 response time](docs/token-cup.png)](https://stewtong.github.io/Tokenmaxx/#cup)
+[Explore Token Cup](https://stewtong.github.io/Tokenmaxx/#cup) · [Replay the public benchmark](https://stewtong.github.io/Tokenmaxx/#replay) · [See the award rules](https://stewtong.github.io/Tokenmaxx/#rules) · [Try synthetic usage](https://stewtong.github.io/Tokenmaxx/#overview)
 
-Select **Sol review** on the [leaderboard](https://stewtong.github.io/Tokenmaxx/). The bars split the price into first answers, review and fallback. Switch to **Format check** and compare the lost passes. Each route has its own matched Astra control on a different task sample.
+**Across 500 open-ended tasks, all five alternatives lost passes against their own Astra controls.** Format checks saved an estimated 94.7% but lost 16 passes. Sol review cost an estimated 4.8% more and added 12.67 seconds at p90 on a different sample. These public-rate estimates cover short tasks. Each comparison used its own control.
+
+[![Token Cup showing savings, lost passes and p90 time side by side](docs/token-cup.png)](https://stewtong.github.io/Tokenmaxx/#cup)
+
+## Reproduce the public benchmark
+
+```sh
+uvx --from git+https://github.com/stewtong/Tokenmaxx@v0.3.0 tokenmaxx benchmark
+```
+
+This offline simulation uses 500 generated tasks, six routes and 3,000 scripted calls. It tests the scoring rules without API keys. It earns no awards. The [protocol](benchmarks/protocol.md) explains how to export every record, check the published scorecard or register new comparisons with your own prices.
+
+**Token Cup** requires a savings lower bound above 15.1%, upper bounds below 2% for lost passes and 1% for lost completions, no p90 slowdown and no critical errors. **Performance Cup** also requires evidence of better quality and faster responses. The ten original studies keep their original rules. The public counts let anyone verify why even a perfect candidate could not win the five open-ended studies under those rules.
 
 ## Run locally
 
@@ -26,7 +38,7 @@ uv tool install git+https://github.com/stewtong/Tokenmaxx
 
 You can also run `python3 -B -m tokenmaxx` from a checkout with Python 3.12 or newer and the system time zone database. The [local guide](docs/guide.md) covers export formats, personal imports and sealed trials.
 
-## Run your own Cup
+## Compare your own workflows
 
 ```sh
 tokenmaxx cup
@@ -52,7 +64,7 @@ The report shows savings, cost per pass, lost and gained passes, and the change 
 
 Exports show supplied costs where available. Usage counts alone cannot establish savings on matched work. Check the [supported columns](docs/guide.md#usage-exports) before importing.
 
-## All five open-ended routes lost passes
+## Research methods and limitations
 
 In five experiments on 500 open-ended tasks, no tested route met all the cost, quality and speed requirements. DSV4.1 with a simple format check saved 94.7% on one sample, but 16 fewer answers passed. On a different sample, adding a Sol review and Astra fallback cost 4.8% more than Astra alone and added 12.67 seconds at the 90th percentile.
 
@@ -68,6 +80,8 @@ Those are public-rate estimates on short tasks. The [research archive](research/
 ```sh
 python3 -B -m benchmarks.runner
 python3 -B -m benchmarks.runner.report --check
+python3 -B -m benchmarks.runner.ceiling
+python3 -B -m tokenmaxx benchmark --check benchmarks/public-dataset/scorecard.json
 python3 -B -m unittest discover -s tests
 ```
 

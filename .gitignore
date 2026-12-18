@@ -39,3 +39,4 @@ sessions/
 !research/results/studies.json
 !benchmarks/public-dataset/examples.json
 !docs/token-cup.png
+!benchmarks/public-dataset/scorecard.json

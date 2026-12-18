@@ -5,7 +5,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from benchmarks.runner.report import validate
+from benchmarks.runner.ceiling import analyze
 from tokenmaxx.demo import fixtures
 from tools.release import ROOT, RISK, collect
 
@@ -32,8 +32,11 @@ def build():
     # Use the bytes verified by the release checker, including the pinned data digest.
     files = collect(ROOT)
     studies = json.loads(files["research/results/studies.json"])
-    validate(studies)
-    payload = json.dumps(dict(sample(), studies=studies), separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
+    ceiling = analyze(studies)
+    replay = json.loads(files["benchmarks/public-dataset/scorecard.json"])
+    if replay["simulated"] is not True or any(r["award"] for r in replay["results"].values()):
+        raise ValueError("Only the public simulation can be embedded")
+    payload = json.dumps(dict(sample(), studies=studies, replay=replay, ceiling=ceiling), separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
     html = files["tokenmaxx/index.html"].decode()
     style = files["tokenmaxx/style.css"] + b"\n" + files["tools/site.css"]
     # Share the local viewer but supply only the public results renderer.
