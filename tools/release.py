@@ -7,11 +7,14 @@ import re
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+PREVIEW = "docs/token-cup.png"
+PREVIEW_SHA = "39db8aac4efa40e81836074cbe91c96d689d5ee1ee6030c59a116c9578f03fce"
 DATA = {
     "research/results/studies.json": "f7fdfa10bf0f983045ff5c753e2ee5403fcb5c8d2327f0dbaa17bac3db2f8b07",
     "benchmarks/public-dataset/examples.json": "ea30e190faf55bf30556225dbb251620e00695a2937ad98c58c6c9145f7b9928",
 }
 FILES = {
+    PREVIEW,
     ".gitignore",
     ".github/workflows/check.yml",
     "LICENSE",
@@ -22,6 +25,9 @@ FILES = {
     "MANIFEST.in",
     ".gitattributes",
     "tools/release.py",
+    "tokenmaxx/quick.py",
+    "tokenmaxx/exports.py",
+    "tests/test_quick.py",
     "tools/pages.py",
     "tools/site.js",
     "tools/site.css",
@@ -82,6 +88,11 @@ def collect(root=ROOT, strict=False):
         if path.resolve() != path or not path.is_file() or path.stat().st_nlink > 1:
             raise ValueError("Expected an ordinary public file: " + name)
         data = path.read_bytes()
+        if name == PREVIEW:
+            if hashlib.sha256(data).hexdigest() != PREVIEW_SHA:
+                raise ValueError("Unreviewed dashboard preview")
+            result[name] = data
+            continue
         body = data.decode("utf-8")
         if "\x00" in body or RISK.search(body):
             raise ValueError("Inspect public content in " + name)

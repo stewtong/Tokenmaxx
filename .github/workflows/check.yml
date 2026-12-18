@@ -21,3 +21,10 @@ jobs:
       - run: python -B -m benchmarks.runner
       - run: python -m pip install .
       - run: cd "$RUNNER_TEMP" && tokenmaxx demo --out "$RUNNER_TEMP/demo-test"
+      - name: Check installed commands outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          CODEX_HOME="$RUNNER_TEMP/empty" tokenmaxx --no-open --out "$RUNNER_TEMP/first"
+          tokenmaxx cup --no-open --out "$RUNNER_TEMP/first"
+          tokenmaxx cup "$RUNNER_TEMP/first/sample/pairs.csv" --no-open --out "$RUNNER_TEMP/first"
+          grep -q '40.0% less' "$RUNNER_TEMP/first/comparison/index.html"

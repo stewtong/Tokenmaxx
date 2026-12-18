@@ -1,20 +1,58 @@
 # Tokenmaxx
 
-Tokenmaxx is an offline dashboard for model usage, estimated token costs and matched routing experiments. **Token Cup** compares the cost of getting an answer you can use, how often each route passes review and how long you wait.
+Compare what two AI workflows cost, how many answers pass review and how long you wait. **Token Cup** puts all three on one leaderboard. The local dashboard runs offline and keeps your usage on your machine.
 
-[Open the live demo](https://stewtong.github.io/Tokenmaxx/) with fictional usage or [explore Token Cup](https://stewtong.github.io/Tokenmaxx/#cup) with the published results from all ten studies.
+[Explore Token Cup](https://stewtong.github.io/Tokenmaxx/#cup) · [Try the synthetic dashboard](https://stewtong.github.io/Tokenmaxx/#overview) · [Read the ten studies](research/results/README.md)
 
-## Run the fictional demo locally
+[![Token Cup showing 94.7% estimated savings, 16 fewer passes and a 3.13 second improvement in p90 response time](docs/token-cup.png)](https://stewtong.github.io/Tokenmaxx/#cup)
 
-Use Python 3.12 or later on macOS or Linux with the system time zone database. From the source checkout, run
+Select **Sol review** on the [leaderboard](https://stewtong.github.io/Tokenmaxx/). The bars split the price into first answers, review and fallback. Switch to **Format check** and compare the lost passes. Each route has its own matched Astra control on a different task sample.
+
+## Run locally
+
+With [uv](https://docs.astral.sh/uv/) and Git on macOS or Linux, run
 
 ```sh
-python3 -B -m tokenmaxx demo
+uvx --from git+https://github.com/stewtong/Tokenmaxx tokenmaxx
 ```
 
-Open the printed HTML file and select **Token Cup**. The demo uses fictional data and needs no API keys or server. The [local guide](docs/guide.md) covers personal imports, recording trials and scoring sealed runs. The library has no runtime dependencies outside the Python standard library.
+Tokenmaxx looks for the last 30 days of Codex usage in `$CODEX_HOME/sessions` or `~/.codex/sessions`. It opens a local HTML report with public-rate estimates. If there are no usable sessions, it shows a fictional Cup example. Add `--no-open` to print the path. No model keys or server required.
 
-## Can a cheaper model preserve quality and speed?
+To keep the command installed, run
+
+```sh
+uv tool install git+https://github.com/stewtong/Tokenmaxx
+```
+
+You can also run `python3 -B -m tokenmaxx` from a checkout with Python 3.12 or newer and the system time zone database. The [local guide](docs/guide.md) covers export formats, personal imports and sealed trials.
+
+## Run your own Cup
+
+```sh
+tokenmaxx cup
+```
+
+Open the printed CSV template and save a copy as `pairs.csv`. Give both models the same tasks. Use one row per task with both USD costs, pass grades (1 or 0) and elapsed times in milliseconds. Include retries, reviews and fallbacks. Then run
+
+```sh
+tokenmaxx cup pairs.csv --baseline Direct --candidate Reviewed
+```
+
+The report shows savings, cost per pass, lost and gained passes, and the change in 90th-percentile time. You supply the results. A small sample can reveal tradeoffs, but cannot establish parity or earn a research Cup.
+
+## Bring a usage export
+
+| Source | Command |
+|---|---|
+| Codex | `tokenmaxx` |
+| Claude Code | `tokenmaxx claude session.jsonl` |
+| Cursor | `tokenmaxx cursor usage.csv` |
+| OpenCode | `tokenmaxx opencode session.json` |
+| Other tools | `tokenmaxx csv usage.csv` |
+
+Exports show supplied costs where available. Usage counts alone cannot establish savings on matched work. Check the [supported columns](docs/guide.md#usage-exports) before importing.
+
+## All five open-ended routes lost passes
 
 In five experiments on 500 open-ended tasks, no tested route met all the cost, quality and speed requirements. DSV4.1 with a simple format check saved 94.7% on one sample, but 16 fewer answers passed. On a different sample, adding a Sol review and Astra fallback cost 4.8% more than Astra alone and added 12.67 seconds at the 90th percentile.
 

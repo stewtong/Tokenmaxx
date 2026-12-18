@@ -1,35 +1,83 @@
-.spotlight,.studyLabel,.costKey,.barTitle,.costKey span,.studyHero .gold{display:flex;align-items:center;gap:10px}
-.spotlight{padding:16px 23px;gap:15px}
-.spotlight>.icon{width:40px;height:40px;color:var(--brand);padding:8px;border-radius:12px;background:var(--soft);flex:none}
-.spotlight p{margin:2px 0 0}
-.spotlight .action{margin-left:auto;flex:none}
-.studyLabel{font-weight:600}
-#study{min-width:185px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink)}
-.hero.studyHero{grid-template-columns:1fr 1.2fr;gap:42px}
-.studyHero h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.045em;font-weight:680;color:white;margin:6px 0}
-.studyHero p{color:#edf3ff;margin:6px 0 12px;max-width:430px}
-.studyHero .gold{font-size:14px;font-weight:620;gap:5px}
-.bars{min-width:0}
-.barTitle{justify-content:space-between}
-.costBar{display:flex;height:14px;background:#ffffff18;border-radius:5px;overflow:hidden;margin:7px 0 15px;gap:0}
-.part0{background:#68e6d3}.part1{background:#b2adff}.part2{background:#ffce76}
-.bars .costBar:nth-child(2) i{background:#b4ceff}
-.costKey{flex-wrap:wrap;gap:6px 18px;font-size:12px}
+.join,.install,.raceTop,.raceTop label,.race .gold,.barTitle,.costKey,.costKey span,.mini,.studyLink,.cmd{display:flex;align-items:center;gap:9px}
+.join button,.cmd button{padding:11px 16px;border-radius:10px;font-weight:600}
+.install,.cmd button{background:var(--brand);color:var(--paper)}
+.install:hover,.cmd button:hover{color:var(--paper);filter:brightness(1.12)}
+.cmd{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.cmd code{overflow-wrap:anywhere;flex:1}
+.hero.race{display:block;padding:22px 32px 24px;background:linear-gradient(116deg,#0c204a,#193c80)}
+.raceTop,.barTitle{justify-content:space-between}
+.race .gold{color:#ffdb83;font-size:15px;font-weight:600}
+.race .gold .icon{width:21px;height:21px}
+.raceTop label{color:#ceddff;font-size:13px}
+#study{padding:7px 11px;color:white;font-size:14px;font-weight:560;background:#ffffff10;border:1px solid #ffffff68;border-radius:8px;min-width:145px}
+#study option{color:#111e3a;background:#fff}
+.raceBody{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin:8px 0 24px}
+.race h2{font-size:17px;color:#d6e3ff}
+.lead strong{display:block;letter-spacing:-.053em;line-height:1.12;font-size:clamp(33px,4.15vw,58px);margin:5px 0 9px}
+.lead p{color:#edf3ff;font-size:15px;margin:0}
+.barTitle{font-size:14px}
+.costBar{display:flex;height:13px;background:#ffffff16;border-radius:4px;overflow:hidden;margin:7px 0 14px}
+.part0{background:#61e4d3}.part1{background:#caadff}.part2{background:#ffce76}.part3{background:#accaff}
+.costKey{flex-wrap:wrap;gap:5px 16px;font-size:12px}
 .costKey span{color:white;gap:6px}
 .costKey i{width:9px;height:9px;border-radius:2px}
-.outcome strong{display:block;font-size:clamp(23px,2.15vw,32px);letter-spacing:-.04em;margin:5px 0}
-.outcome b{font-weight:520}
-.outcome p{font-size:13px;margin:6px 0 0}
-.studyLink{color:var(--brand);text-decoration:underline;text-underline-offset:3px;font-weight:600}
-.studyLink[aria-pressed=true]{color:var(--ink);text-decoration:none}
-.studyLink[aria-pressed=true]:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 7px 2px 0;background:var(--brand)}
-.explain{padding:16px 24px;margin:0;border-top:1px solid var(--line)}
-@media(max-width:800px){
- .hero.studyHero{gap:20px;grid-template-columns:1fr}
- .spotlight{flex-wrap:wrap;padding:16px;gap:8px}
- .spotlight>.icon{display:none}
- .spotlight .action{margin-left:0}
- .studyHero p{max-width:none}
- .outcome{padding:15px}
+.raceMetrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff35;padding-top:19px}
+.score{text-align:left}.score+.score{border-left:1px solid #ffffff35;padding-left:28px}
+.score strong{display:block;font-size:clamp(18px,2vw,26px);letter-spacing:-.03em;margin:2px 0}
+.score .loss{color:#ffdb83}
+.score span{display:block;font-size:13px}
+.standings .cap{padding:18px 24px}
+.standings .table{margin:0}
+.standings th,.standings td{padding:12px 22px}
+.standings table{width:100%;min-width:0}
+.standings th:nth-child(2),.standings .reason{text-align:left}
+.studyLink{font-weight:620;gap:15px;color:var(--brand)}
+.studyLink:hover{text-decoration:underline}
+.rank{display:inline-block;width:18px;color:var(--mut);font-weight:500}
+.chosen td{background:var(--soft)}
+.chosen td:first-child{box-shadow:inset 4px 0 var(--brand)}
+.chosen .studyLink{color:var(--ink)}
+.mini b{width:56px;text-align:right}
+.mini div{flex:1;height:7px;border-radius:4px;background:var(--line);min-width:58px;overflow:hidden}
+.mini i{display:block;height:100%;border-radius:4px}
+.lost{color:var(--warn);font-weight:600}
+.pair,.reason{color:var(--mut);font-weight:400}
+.explain{padding:15px 23px;margin:0;border-top:1px solid var(--line)}
+@media(max-width:1000px){
+ .standings th,.standings td{padding:12px}
+ .heading{flex-wrap:wrap;gap:14px}
+ .score+.score{padding-left:14px}
+ .score span{font-size:12px}
+ .hero.race{padding:20px}
+ .raceBody{gap:18px}
 }
-@media print{.costBar,.costKey i{print-color-adjust:exact}.studyHero p,.studyHero span{color:black!important}}
+@media(max-width:760px){
+ .reason,.pair,.mini div{display:none}
+ .raceBody{grid-template-columns:1fr;gap:18px;margin:14px 0 16px}
+ .lead strong{font-size:clamp(30px,8.8vw,45px)}
+ .lead p,.race h2,.barTitle{font-size:13px}
+ .race .gold{font-size:13px;gap:5px}
+ #study{min-width:0;width:115px;padding:7px}
+ .raceTop label{font-size:0;gap:0}
+ .costBar{height:9px;margin:4px 0 9px}
+ .raceMetrics{grid-template-columns:1fr 1fr;gap:14px 6px;padding-top:14px}
+ .score:last-child{grid-column:1/-1;border:none;padding:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+ .score:last-child strong{font-size:14px}
+ .score:last-child span:last-child{flex-basis:100%}
+ .score strong{font-size:17px}
+ .score+.score:nth-child(2){padding-left:10px}
+ .score span,.costKey{font-size:11px}
+ .join button{font-size:13px;padding:9px 12px}
+ .standings .cap{padding:15px;gap:3px}
+ .standings .cap .mut{font-size:12px}
+ .standings td,.standings th{font-size:12px;padding:12px 6px}
+ .mini b{width:auto}.mini{justify-content:flex-end}
+ .standings th:nth-child(2){text-align:right}
+ .studyLink{gap:5px;font-size:12px}
+ .rank{width:12px}
+ .standings td:last-of-type,.standings td:nth-child(4),.standings th:nth-child(4){padding-right:11px}
+ .hero.race{padding:16px}
+ .explain{padding:14px}
+}
+@media(max-width:380px){.rank{display:none}.standings td,.standings th,.studyLink{font-size:11px}.join button{padding:8px}}
+@media print{.race p,.race span,.race strong,.race label,#study{color:black!important}.join{display:none}.costBar,.costKey i,.mini i{print-color-adjust:exact}}

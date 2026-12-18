@@ -2,6 +2,38 @@
 
 For the public benchmark, start with the [research archive](../research/README.md). The instructions below describe local evidence you collect yourself. All commands assume the project root. The capture and recording commands use POSIX file locks.
 
+## Start with your own data
+
+Run `tokenmaxx` after installation. It uses `$CODEX_HOME/sessions` or `~/.codex/sessions` and opens the report in your default browser. Use `tokenmaxx --no-open` on a remote machine. Run it again to refresh. When no sessions are available, the example opens separately and preserves your prior personal report.
+
+## Usage exports
+
+Choose one local file. These importers accept the layouts below. Check the format when your client changes. All timestamps need a UTC offset or Z unless the source uses Unix milliseconds. Each import writes a standalone report under `~/.local/share/tokenmaxx/<format>/`. Use `--out` to choose a different parent or `--no-open` to print the path.
+
+- `tokenmaxx claude session.jsonl` reads assistant messages with timestamp, message ID, model and usage. It retains the last snapshot per message ID. Input includes new, cache creation and cache read tokens. This format supplies no price.
+- `tokenmaxx cursor usage.csv` expects Date, Model, Input (w/ Cache Write), Input (w/o Cache Write), Cache Read, Output Tokens and optional Cost. The two input columns must represent separate counts. Included costs remain unpriced.
+- `tokenmaxx opencode session.json` reads messages[].info with role, id, modelID, time.created in Unix milliseconds, tokens (input, output, optional reasoning, cache.read and cache.write) and optional USD cost. Supply separate reasoning and output counts.
+- `tokenmaxx csv usage.csv` reads the example format below. Input includes cached tokens. Omit cost_usd or leave it empty when unknown.
+
+```csv
+timestamp,model,input,cached,output,cost_usd
+2026-12-17T14:30:00Z,Example,1200,300,80,0.004
+```
+
+Export rows get local row labels. Session counts in this view count rows. Model labels, time, counts and supplied prices can still identify a run. Keep the report private.
+
+## Compare your own models
+
+Use `tokenmaxx cup` for a fictional example and a CSV starter. It creates the template once and leaves your edits alone. Copy it to a private directory and replace all example rows. Use unique task IDs and positive integer milliseconds. A pass is 1 and a failure is 0. Choose the same acceptance test and timeout for both routes. Record full elapsed time and spend for failures too.
+
+```csv
+task,baseline_usd,candidate_usd,baseline_pass,candidate_pass,baseline_ms,candidate_ms
+1,0.05,0.03,1,1,4100,3500
+2,0.07,0.05,1,0,5600,4900
+```
+
+Run `tokenmaxx cup pairs.csv --baseline Direct --candidate Reviewed`. The HTML omits task IDs. Savings equal one minus candidate cost divided by baseline cost, using all rows. The p90 is the observed time at the rounded-up 90% rank for each route. A lost pass means only the baseline passed. A gain means only the candidate passed. The comparison describes your sample and makes no statistical award. The sealed study workflow below has separate evidence requirements.
+
 ## Run the offline demo
 
 Use Python 3.12 or newer with a system IANA time zone database. From the project root, run the following command. The source checkout uses only the Python standard library.

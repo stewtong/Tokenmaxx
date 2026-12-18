@@ -4,13 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tokenmaxx"
-version = "0.1.0"
+version = "0.2.0"
 description = "Compare model routing costs, quality and latency in an offline dashboard"
 requires-python = ">=3.12"
 dependencies = []
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
+
+[project.urls]
+Homepage = "https://stewtong.github.io/Tokenmaxx/"
+Source = "https://github.com/stewtong/Tokenmaxx"
 
 [project.scripts]
 tokenmaxx = "tokenmaxx.__main__:main"

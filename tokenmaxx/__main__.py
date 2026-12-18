@@ -1,6 +1,7 @@
 """Offline report builder. Only the final derived aggregates enter the page."""
 
 import argparse
+import csv
 import json
 import os
 import sqlite3
@@ -216,10 +217,17 @@ def report(rows, cases, issues, meta, dest, links=(), options=None):
 
 def main():
     os.umask(0o077)
+    from . import quick, exports
+    if sys.argv[1:2] == ["cup"]:
+        return quick.command(sys.argv[2:])
     parser = argparse.ArgumentParser(
         description="Build a private, self-contained Tokenmaxx dashboard."
     )
-    parser.add_argument("mode", choices=["demo", "import"])
+    parser.add_argument("mode", nargs="?", default="start",
+                        choices=["start", "demo", "import", "cup", "claude", "cursor", "opencode", "csv"],
+                        help="Start finds local Codex sessions. Use cup --help for matched comparisons.")
+    parser.add_argument("file", nargs="?", type=Path, help="One usage export for claude, cursor, opencode or csv")
+    parser.add_argument("--no-open", action="store_true", help="Print the output path without opening a browser")
     parser.add_argument("--sessions", type=Path)
     parser.add_argument(
         "--verified",
@@ -273,6 +281,22 @@ def main():
     parser.add_argument("--until", type=datetime.fromisoformat)
     args = parser.parse_args()
     try:
+        if args.mode in ("claude", "cursor", "opencode", "csv"):
+            if not args.file or args.sessions:
+                parser.error("Choose one export file.")
+            exports.report(args, render_html)
+            return 0
+        if args.file or args.mode == "cup":
+            parser.error("Use tokenmaxx cup --help for matched pairs.")
+        launch = args.mode == "start"
+        if launch:
+            if not args.sessions:
+                home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+                args.sessions = home.expanduser() / "sessions"
+                if not args.sessions.is_dir() and not args.cup:
+                    print("No Codex sessions found. Showing a fictional Token Cup example.")
+                    return quick.command(["--out", str(args.out)] + (["--no-open"] if args.no_open else []))
+            args.mode = "import"
         zone = ZoneInfo(args.zone)
         now = datetime.now(zone).replace(microsecond=0)
         stop = args.until or now
@@ -315,6 +339,9 @@ def main():
                 raise ValueError
             cases = []
             rows, issues = read(args.sessions, start, stop, zone, links)
+            if launch and not args.cup and not rows and not issues.get("malformed records"):
+                print("No usable requests in this range. Keeping any previous report and showing a fictional Cup example.")
+                return quick.command(["--out", str(args.out)] + (["--no-open"] if args.no_open else []))
             if not rows and (
                 (dest / "index.html").exists() or issues.get("malformed records")
             ):
@@ -345,6 +372,8 @@ def main():
             built=now.isoformat(timespec="seconds"),
         )
         report(rows, cases, issues, meta, dest, links, args)
+        if launch:
+            quick.show(dest / "index.html", not args.no_open, "#cup" if args.cup else "#overview")
         return 0
     except (
         ValueError,
@@ -354,6 +383,8 @@ def main():
         OverflowError,
         OSError,
         sqlite3.Error,
+        csv.Error,
+        OverflowError,
     ):
         print(
             "Report failed. Check the input directory, time range, zone and output permissions.",
