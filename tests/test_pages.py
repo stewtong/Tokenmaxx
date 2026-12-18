@@ -1,0 +1,42 @@
+"""Check the public site independently of local reports."""
+
+import json
+from pathlib import Path
+import re
+import tempfile
+import unittest
+
+from tools import pages
+
+
+class PublicSite(unittest.TestCase):
+    def test_payload(self):
+        page = pages.build()
+        self.assertEqual(page, pages.build())
+        match = re.search(r'<script id="payload" type="application/json">(.*?)</script>', page)
+        data = json.loads(match[1])
+        self.assertEqual(set(data), {"demo", "zone", "start", "end", "rows", "studies"})
+        self.assertIs(data["demo"], True)
+        self.assertEqual(data["zone"], "UTC")
+        self.assertTrue(data["rows"])
+        for row in data["rows"]:
+            self.assertRegex(row[0], r"^demo-\d{4}$")
+            self.assertIn(row[2], {"Atlas", "Iris", "Cedar"})
+            self.assertLessEqual(data["start"], row[1])
+            self.assertLessEqual(row[1], data["end"])
+        approved = pages.ROOT / "research/results/studies.json"
+        self.assertEqual(data["studies"], json.loads(approved.read_bytes()))
+        self.assertIn("default-src 'none'", page)
+        self.assertNotRegex(page, r'<(?:script|iframe|img)[^>]+\bsrc=')
+        self.assertNotIn("/*DATA*/", page)
+
+    def test_publish(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "site"
+            pages.publish(dest)
+            self.assertEqual(list(dest.iterdir()), [dest / "index.html"])
+            self.assertEqual((dest / "index.html").read_text(), pages.build())
+            with self.assertRaises(FileExistsError):
+                pages.publish(dest)
+        with self.assertRaises(ValueError):
+            pages.publish(pages.ROOT / "site")

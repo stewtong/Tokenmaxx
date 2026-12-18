@@ -6,8 +6,8 @@ from random import Random
 from .codex import opaque
 
 
-def fixtures(stop):
-    rng = Random(700)
+def fixtures(stop, seed=700):
+    rng = Random(seed)
     rows, cases = [], []
     for track, entries in [
         (

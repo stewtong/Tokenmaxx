@@ -1,0 +1,35 @@
+.spotlight,.studyLabel,.costKey,.barTitle,.costKey span,.studyHero .gold{display:flex;align-items:center;gap:10px}
+.spotlight{padding:16px 23px;gap:15px}
+.spotlight>.icon{width:40px;height:40px;color:var(--brand);padding:8px;border-radius:12px;background:var(--soft);flex:none}
+.spotlight p{margin:2px 0 0}
+.spotlight .action{margin-left:auto;flex:none}
+.studyLabel{font-weight:600}
+#study{min-width:185px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink)}
+.hero.studyHero{grid-template-columns:1fr 1.2fr;gap:42px}
+.studyHero h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.045em;font-weight:680;color:white;margin:6px 0}
+.studyHero p{color:#edf3ff;margin:6px 0 12px;max-width:430px}
+.studyHero .gold{font-size:14px;font-weight:620;gap:5px}
+.bars{min-width:0}
+.barTitle{justify-content:space-between}
+.costBar{display:flex;height:14px;background:#ffffff18;border-radius:5px;overflow:hidden;margin:7px 0 15px;gap:0}
+.part0{background:#68e6d3}.part1{background:#b2adff}.part2{background:#ffce76}
+.bars .costBar:nth-child(2) i{background:#b4ceff}
+.costKey{flex-wrap:wrap;gap:6px 18px;font-size:12px}
+.costKey span{color:white;gap:6px}
+.costKey i{width:9px;height:9px;border-radius:2px}
+.outcome strong{display:block;font-size:clamp(23px,2.15vw,32px);letter-spacing:-.04em;margin:5px 0}
+.outcome b{font-weight:520}
+.outcome p{font-size:13px;margin:6px 0 0}
+.studyLink{color:var(--brand);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.studyLink[aria-pressed=true]{color:var(--ink);text-decoration:none}
+.studyLink[aria-pressed=true]:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 7px 2px 0;background:var(--brand)}
+.explain{padding:16px 24px;margin:0;border-top:1px solid var(--line)}
+@media(max-width:800px){
+ .hero.studyHero{gap:20px;grid-template-columns:1fr}
+ .spotlight{flex-wrap:wrap;padding:16px;gap:8px}
+ .spotlight>.icon{display:none}
+ .spotlight .action{margin-left:0}
+ .studyHero p{max-width:none}
+ .outcome{padding:15px}
+}
+@media print{.costBar,.costKey i{print-color-adjust:exact}.studyHero p,.studyHero span{color:black!important}}

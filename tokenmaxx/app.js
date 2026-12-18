@@ -10,6 +10,7 @@ function readReport(){
  return report;
 }
 const data=readReport();
+const site=data.demo&&data.studies?publicDemo:null;
 const fmt=n=>n.toLocaleString('en-US'), short=n=>n.toLocaleString('en-US',{notation:'compact',maximumFractionDigits:2});
 const pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'N/A', money=n=>'$'+n.toFixed(2);
 const sum=(rs,f)=>rs.reduce((a,r)=>a+f(r),0), uniq=(rs,i)=>new Set(rs.map(r=>r[i])).size;
@@ -79,9 +80,10 @@ function breakdown(s){
  return '<div class="box">'+cap('Share of all tokens',link('Tokenomics','tokens'))+'<div class="ring" style="background:conic-gradient('+stops+')"><strong>'+short(s.fresh??s.input)+'</strong><small>'+(s.fresh==null?'Input':'New input')+' tokens</small></div><div class="block">'+parts.map(([k,v,i])=>row(key(k,colors[i]),'<span>'+fmt(v)+' <small>'+pct(v,s.total)+'</small></span>')).join('')+'</div></div>';
 }
 function overview(){
- return (data.demo?'':priceIntro())+chart()+'<div class="split overview">'+models(5)+breakdown(stat(rs))+'</div>'+(data.competition?.verified?'':evidence());
+ return (site?site.preview():data.demo?'':priceIntro())+chart()+'<div class="split overview">'+models(5)+breakdown(stat(rs))+'</div>'+(site||data.competition?.verified?'':evidence());
 }
 function evidence(){
+ if(site)return site.preview();
  if(data.competition){
   const c=data.competition,n=c.cross?.pairs.length??c.semantic?.pairs.length??c.guarded?.pairs.length??c.selective?.pairs.length??c.language?.pairs.length??c.verified?.pairs.length??c.daily?.cases??c.holdout?.cases??c.cases;
   return '<div class="box pad">'+link('Compare '+n+' matched tasks in Token Cup','cup')+'<p>'+defaultTrack+' uses a fixed sample independent of the usage dates above.</p></div>';
@@ -148,6 +150,7 @@ function standings(){
  return stats.sort((a,b)=>order[a.reason]-order[b.reason]||a.unit-b.unit);
 }
 function cup(){
+ if(site)return site.cup();
  if(data.competition)return measuredCup();
  if(!data.demo)return '<div class="hero cup"><div><span class="gold">Awaiting matched cases</span><h2>No Cup awarded</h2><p>Session counts and token totals cannot establish which configuration costs less for the same correct work.</p></div></div><div class="box pad">'+cap('What qualifies a run?')+row('Identical tasks and a direct baseline','Missing')+row('Complete task costs','Missing')+row('Independent verdicts and timing','Missing')+'</div><div class="box pad"><h2>Try a sample competition</h2><p>Compare fictional models and workflows in an isolated demo. Your usage stays separate.</p><br><a class="outline" href="../demo/index.html#cup">Open demo</a></div>';
  const list=standings(),winner=list.find(s=>s.reason==='Qualified');
@@ -169,6 +172,7 @@ function render(){
  $('screen').innerHTML=view!=='cup'&&!rs.length?'<div class="box pad"><h2>No recorded requests</h2><p>Choose a wider range or import a directory containing Codex request records.</p></div>':({overview,savings,tokens:tokenomics,cup,records,runs})[view]();
  const round=data.competition?.[{'Sol':'cross','Semantic':'semantic','Guarded':'guarded','Selective':'selective','Judgment':'language','Verified':'verified','Daily 100':'daily','Holdout':'holdout'}[track]]??data.competition;
  $('foot').textContent=view==='cup'&&round?'Matched runs • '+date(round.day,true)+' • Separate from usage totals • '+(round.plan||round.id):data.demo?'Synthetic records only':'Local Codex snapshot through '+data.cutoff.slice(0,16).replace('T',' ')+' • '+data.zone.replaceAll('_',' ')+' • Includes automated activity';
+ if(site)site.decorate();
 }
 function reset(){model='';day='';page=0;search='';sort='recent'}
 function refreshExplorer(id,position){
@@ -184,6 +188,7 @@ function jumpTo(field){
 function go(){if(view==='runs')render();else location.hash='runs'}
 $('screen').onclick=e=>{
  const b=e.target.closest('button');if(!b||b.getAttribute("aria-disabled"))return;
+ if(site&&b.dataset.study){site.change('study',b.dataset.study,true);return}
  if(b.dataset.choice){
   const v=b.dataset.choice;
   if(view==='cup')track=v;
@@ -222,6 +227,7 @@ $('screen').onkeydown=e=>{
 };
 $('screen').onchange=e=>{
  const {id,value}=e.target;
+ if(site&&site.change(id,value))return;
  if(id.startsWith('jump'))return jumpTo(e.target);
  if(id==='model')model=value;
  else if(id==='day')day=value;
@@ -236,7 +242,7 @@ $('screen').onmouseleave=()=>{if($('tip'))$('tip').textContent=days.length===1?'
 $('screen').onmouseover=hint;$('screen').onfocusin=hint;
 $('source').textContent=data.demo?'Demo':'Local data';
 $('source').onclick=$('coverage').onclick=()=>modal('Import details',data.demo?'<p>Fictional cases only. All pricing and results are synthetic.</p>':'<p>Codex request records from '+data.start+' through '+data.cutoff.slice(0,16).replace('T',' ')+'. '+data.zone+'. Includes automatic reviews, tools that run Codex, tests and probes. Unknown models are grouped as Other.</p>'+Object.entries(data.issues).map(([k,v])=>row(k,fmt(v))).join('')+'<p>Request IDs are counted once. Files with only cumulative snapshots are excluded. A day without events means no observed activity in the selected logs. Reimport to refresh.</p>');
-if(data.demo)$('banner').innerHTML='<div class="notice"><b>Demo • Fictional usage and awards</b><span>Separate from your personal data</span></div>';
+if(data.demo&&!site)$('banner').innerHTML='<div class="notice"><b>Demo • Fictional usage and awards</b><span>Separate from your personal data</span></div>';
 if(!data.demo&&Date.now()-Date.parse(data.cutoff)>86400000)$('banner').innerHTML='<div class="notice">This snapshot is over a day old. Run the import again for newer data.</div>';
 function theme(dark){document.documentElement.classList.toggle('dark',dark);$('theme').innerHTML=icon(dark?'sun':'moon')}
 let dark=matchMedia('(prefers-color-scheme: dark)').matches;

@@ -2,7 +2,9 @@
 
 Tokenmaxx is an offline dashboard for model usage, estimated token costs and matched routing experiments. **Token Cup** compares the cost of getting an answer you can use, how often each route passes review and how long you wait.
 
-## Try it without an account
+[Open the live demo](https://stewtong.github.io/Tokenmaxx/) with fictional usage or [explore Token Cup](https://stewtong.github.io/Tokenmaxx/#cup) with the published results from all ten studies.
+
+## Run the fictional demo locally
 
 Use Python 3.12 or later on macOS or Linux with the system time zone database. From the source checkout, run
 

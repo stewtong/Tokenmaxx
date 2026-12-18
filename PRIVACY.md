@@ -13,3 +13,9 @@ Keep inputs and output folders outside this checkout. Ignore rules reduce accide
 The public summary contains numerical study and workflow totals, uncertainty estimates and diagnostic counts. The two approved JSON files are the aggregate table and fictional examples. The source archive excludes all local evidence. Its builder uses an explicit file list, verifies both data files by digest, rejects links and checks for common disclosure patterns. A scan cannot detect every sensitive string. Inspect all new text and data before distribution.
 
 To prepare a clean source tree, run `python3 -B tools/release.py --zip /path/outside/checkout/tokenmaxx.zip` with a new destination. Inspect the archive before sharing. The builder preserves the local working directory. Publish only from a clean export.
+
+## What does GitHub Pages receive?
+
+The live demo combines seeded usage records with the reviewed numerical study summary. It includes the synthetic pilot. It has no importer, upload form, analytics or model calls. GitHub serves the page and receives the usual web request. The dashboard stores the theme choice in your browser.
+
+The manual Publish demo workflow builds on the main branch. It checks the source list and data digests, runs the tests and uploads only a new directory containing one HTML file. To inspect the same page locally, run `python3 -B -m tools.pages ../tokenmaxx-site` from a clean checkout. Choose a new output directory outside the checkout. Never deploy a personal report or a checkout as the site.
