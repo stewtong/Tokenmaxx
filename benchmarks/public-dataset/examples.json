@@ -1,0 +1,57 @@
+[
+  {
+    "workflow": "docs",
+    "request": "Write a short deployment update that distinguishes the observed result from a production claim.",
+    "source": "In staging, the image resized 40 thumbnails in 12 seconds. Large images and simultaneous users were outside the test.",
+    "draft": {
+      "answer": "Production can process all images in 12 seconds.",
+      "support": "40 thumbnails in 12 seconds"
+    },
+    "verdict": "unsupported",
+    "why": "The run covered only thumbnails in staging."
+  },
+  {
+    "workflow": "ops",
+    "request": "Should an operator restart the queue immediately? Explain the decision.",
+    "source": "If the backlog exceeds 50 jobs, wait for two consecutive checks before restarting. Only the latest check exceeded 50.",
+    "draft": {
+      "answer": "Wait for another check. Restart only if the backlog remains above 50 because two consecutive high readings are required.",
+      "support": "two consecutive checks"
+    },
+    "verdict": "pass",
+    "why": "The answer applies the consecutive-reading requirement."
+  },
+  {
+    "workflow": "code",
+    "request": "Design a test for the boundary at age 15.",
+    "source": "def fresh(age):\n    return 0 <= age < 15",
+    "draft": {
+      "answer": "Assert fresh(15) is True. This detects an off-by-one error.",
+      "support": "0 <= age < 15"
+    },
+    "verdict": "behavior",
+    "why": "The exclusive upper bound returns False at 15."
+  },
+  {
+    "workflow": "research",
+    "request": "Choose a lead relevant to storage costs, attribute its claim and specify one check.",
+    "source": "Fictional headlines. A: New codec promises 20% smaller backups. B: Library releases a new icon set.",
+    "draft": {
+      "answer": "Lead A's headline claims a 20% size reduction. It directly affects storage planning. Compare bytes for identical recoverable data with both codecs.",
+      "support": "New codec promises 20% smaller backups"
+    },
+    "verdict": "pass",
+    "why": "The headline is attributed and the answer offers a concrete comparison."
+  },
+  {
+    "workflow": "load",
+    "request": "Decide whether typical latency rose. Note uncertainty and recommend a follow-up.",
+    "source": "Median latency fell from 130 to 110 ms. The maximum rose from 240 to 510 ms. Each interval has 12 requests.",
+    "draft": {
+      "answer": "Typical latency rose by 20 ms. Confirm with a larger sample.",
+      "support": "Median latency fell from 130 to 110 ms"
+    },
+    "verdict": "number",
+    "why": "The sign is reversed. A higher maximum does not demonstrate a higher median."
+  }
+]

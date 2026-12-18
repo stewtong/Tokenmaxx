@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tokenmaxx"
+version = "0.1.0"
+description = "Compare model routing costs, quality and latency in an offline dashboard"
+requires-python = ">=3.12"
+dependencies = []
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.scripts]
+tokenmaxx = "tokenmaxx.__main__:main"
+
+[tool.setuptools]
+packages = ["tokenmaxx"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+tokenmaxx = ["index.html", "style.css", "app.js", "savings.js", "cup.js", "daily.js", "verified.js", "language.js", "selective.js"]

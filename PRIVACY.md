@@ -1,0 +1,15 @@
+# Keep usage evidence local
+
+Tokenmaxx reads a directory you select and writes a local HTML report and SQLite database. The viewer runs offline. The public runner prints prompts or grades supplied answers. Neither sends data to a model. Using a separate collector or inference service creates a separate disclosure decision.
+
+## What can identify a run?
+
+Even without a prompt, a timestamp, model, usage amount, source fingerprint or session digest can link two records. An HTML report embeds its data. Treat screenshots, databases, exports, prompts, completion text, review notes, keys, local instructions and every file in a trial directory as private. Logs may contain credentials. Never submit them in issues, pull requests or CI artifacts.
+
+Keep inputs and output folders outside this checkout. Ignore rules reduce accidents but do not remove files already tracked. Use the synthetic fixtures when reporting a bug. If a credential was shared, revoke or rotate it at its provider and alert the maintainer privately without repeating the value.
+
+## What ships?
+
+The public summary contains numerical study and workflow totals, uncertainty estimates and diagnostic counts. The two approved JSON files are the aggregate table and fictional examples. The source archive excludes all local evidence. Its builder uses an explicit file list, verifies both data files by digest, rejects links and checks for common disclosure patterns. A scan cannot detect every sensitive string. Inspect all new text and data before distribution.
+
+To prepare a clean source tree, run `python3 -B tools/release.py --zip /path/outside/checkout/tokenmaxx.zip` with a new destination. Inspect the archive before sharing. The builder preserves the local working directory. Publish only from a clean export.

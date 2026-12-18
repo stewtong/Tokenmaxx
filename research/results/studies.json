@@ -1,0 +1,2083 @@
+{
+  "pilot": {
+    "tasks": 6,
+    "repeats": 2,
+    "solo": {
+      "astra": {
+        "cost": 866232000,
+        "cold": 1644472000,
+        "correct": 12,
+        "complete": 12,
+        "critical": 0,
+        "calls": 12,
+        "median": 6088.0,
+        "p90": 6677,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 4554576,
+        "cold": 93253200,
+        "correct": 12,
+        "complete": 12,
+        "critical": 0,
+        "calls": 12,
+        "median": 3777.0,
+        "p90": 4657,
+        "timeouts": 0
+      }
+    },
+    "review": {
+      "astra": {
+        "cost": 866232000,
+        "cold": 1644472000,
+        "correct": 12,
+        "complete": 12,
+        "critical": 0,
+        "calls": 12,
+        "median": 6088.0,
+        "p90": 6677,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 1116517376,
+        "cold": 1713990400,
+        "correct": 12,
+        "complete": 12,
+        "critical": 0,
+        "calls": 24,
+        "median": 10243.0,
+        "p90": 11795,
+        "timeouts": 0
+      }
+    }
+  },
+  "field": {
+    "tasks": 30,
+    "repeats": 2,
+    "solo": {
+      "astra": {
+        "cost": 2351388800,
+        "cold": 8265040000,
+        "correct": 60,
+        "complete": 60,
+        "critical": 0,
+        "calls": 60,
+        "median": 6225.0,
+        "p90": 7456,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 36172968,
+        "cold": 481209000,
+        "correct": 57,
+        "complete": 60,
+        "critical": 0,
+        "calls": 60,
+        "median": 4421.5,
+        "p90": 5119,
+        "timeouts": 0
+      }
+    },
+    "review": {
+      "astra": {
+        "cost": 2351388800,
+        "cold": 8265040000,
+        "correct": 60,
+        "complete": 60,
+        "critical": 0,
+        "calls": 60,
+        "median": 6225.0,
+        "p90": 7456,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 2113116104,
+        "cold": 8700486600,
+        "correct": 60,
+        "complete": 60,
+        "critical": 0,
+        "calls": 120,
+        "median": 10760.0,
+        "p90": 12077,
+        "timeouts": 0
+      }
+    },
+    "selected_in_sample": {
+      "astra": {
+        "cost": 2351388800,
+        "cold": 8265040000,
+        "correct": 60,
+        "complete": 60,
+        "critical": 0,
+        "calls": 60,
+        "median": 6225.0,
+        "p90": 7456,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 1670376232,
+        "cold": 5657653800,
+        "correct": 60,
+        "complete": 60,
+        "critical": 0,
+        "calls": 60,
+        "median": 5876.5,
+        "p90": 7282,
+        "timeouts": 0
+      }
+    }
+  },
+  "holdout": {
+    "tasks": 30,
+    "repeats": 2,
+    "target": 0.29,
+    "primary": {
+      "astra": {
+        "cost": 1215560000,
+        "cold": 8171080000,
+        "correct": 60,
+        "complete": 60,
+        "critical": 0,
+        "calls": 60,
+        "median": 6100.5,
+        "p90": 7076,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 956384912,
+        "cold": 5592928400,
+        "correct": 60,
+        "complete": 60,
+        "critical": 0,
+        "calls": 60,
+        "median": 5668.0,
+        "p90": 6971,
+        "timeouts": 0
+      },
+      "savings95": [
+        -0.007684033299036663,
+        0.38761179908487053
+      ],
+      "p90_change95_ms": [
+        -1175,
+        681
+      ]
+    },
+    "shared_control": {
+      "astra": {
+        "cost": 1215560000,
+        "cold": 8171080000,
+        "correct": 60,
+        "complete": 60,
+        "critical": 0,
+        "calls": 60,
+        "median": 6100.5,
+        "p90": 7076,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 892498512,
+        "cold": 5643832400,
+        "correct": 60,
+        "complete": 60,
+        "critical": 0,
+        "calls": 60,
+        "median": 5560.0,
+        "p90": 6825,
+        "timeouts": 0
+      }
+    },
+    "workflows": {
+      "papers": {
+        "observations": 20,
+        "astra": {
+          "cost": 443208000,
+          "cold": 2729288000,
+          "correct": 20,
+          "complete": 20,
+          "critical": 0,
+          "calls": 20,
+          "median": 5950.5,
+          "p90": 7950,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 424688000,
+          "cold": 2681584000,
+          "correct": 20,
+          "complete": 20,
+          "critical": 0,
+          "calls": 20,
+          "median": 6032.0,
+          "p90": 6526,
+          "timeouts": 0
+        }
+      },
+      "load": {
+        "observations": 20,
+        "astra": {
+          "cost": 331337600,
+          "cold": 2683568000,
+          "correct": 20,
+          "complete": 20,
+          "critical": 0,
+          "calls": 20,
+          "median": 6042.5,
+          "p90": 6898,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 8276112,
+          "cold": 156320400,
+          "correct": 20,
+          "complete": 20,
+          "critical": 0,
+          "calls": 20,
+          "median": 4099.5,
+          "p90": 4579,
+          "timeouts": 0
+        }
+      },
+      "audit": {
+        "observations": 20,
+        "astra": {
+          "cost": 441014400,
+          "cold": 2758224000,
+          "correct": 20,
+          "complete": 20,
+          "critical": 0,
+          "calls": 20,
+          "median": 6483.0,
+          "p90": 6870,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 523420800,
+          "cold": 2755024000,
+          "correct": 20,
+          "complete": 20,
+          "critical": 0,
+          "calls": 20,
+          "median": 6366.0,
+          "p90": 7466,
+          "timeouts": 0
+        }
+      }
+    }
+  },
+  "daily": {
+    "tasks": 100,
+    "repeats": 1,
+    "target": 0.29,
+    "primary": {
+      "astra": {
+        "cost": 2293353600,
+        "cold": 13731536000,
+        "correct": 100,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 6078.5,
+        "p90": 7013,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 1682908864,
+        "cold": 11936484800,
+        "correct": 100,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 5963.5,
+        "p90": 7065,
+        "timeouts": 0
+      },
+      "savings95": [
+        0.02429238439795911,
+        0.44386406018164826
+      ],
+      "p90_change95_ms": [
+        -442,
+        706
+      ],
+      "cost_p": 0.026597340265973404,
+      "accuracy": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      },
+      "completion": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      }
+    },
+    "workflows": {
+      "docs": {
+        "observations": 29,
+        "astra": {
+          "cost": 713432000,
+          "cold": 3962584000,
+          "correct": 29,
+          "complete": 29,
+          "critical": 0,
+          "calls": 29,
+          "median": 6226,
+          "p90": 7057,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 675974400,
+          "cold": 3965984000,
+          "correct": 29,
+          "complete": 29,
+          "critical": 0,
+          "calls": 29,
+          "median": 6138,
+          "p90": 7169,
+          "timeouts": 0
+        }
+      },
+      "ops": {
+        "observations": 24,
+        "astra": {
+          "cost": 422761600,
+          "cold": 3271120000,
+          "correct": 24,
+          "complete": 24,
+          "critical": 0,
+          "calls": 24,
+          "median": 6277.0,
+          "p90": 7234,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 433059200,
+          "cold": 3308656000,
+          "correct": 24,
+          "complete": 24,
+          "critical": 0,
+          "calls": 24,
+          "median": 6128.5,
+          "p90": 7617,
+          "timeouts": 0
+        }
+      },
+      "code": {
+        "observations": 17,
+        "astra": {
+          "cost": 401412800,
+          "cold": 2346040000,
+          "correct": 17,
+          "complete": 17,
+          "critical": 0,
+          "calls": 17,
+          "median": 5629,
+          "p90": 6112,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 294113600,
+          "cold": 2349640000,
+          "correct": 17,
+          "complete": 17,
+          "critical": 0,
+          "calls": 17,
+          "median": 6036,
+          "p90": 7111,
+          "timeouts": 0
+        }
+      },
+      "research": {
+        "observations": 16,
+        "astra": {
+          "cost": 329126400,
+          "cold": 2174528000,
+          "correct": 16,
+          "complete": 16,
+          "critical": 0,
+          "calls": 16,
+          "median": 5714.5,
+          "p90": 6660,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 263846400,
+          "cold": 2191936000,
+          "correct": 16,
+          "complete": 16,
+          "critical": 0,
+          "calls": 16,
+          "median": 5765.5,
+          "p90": 6405,
+          "timeouts": 0
+        }
+      },
+      "load": {
+        "observations": 14,
+        "astra": {
+          "cost": 426620800,
+          "cold": 1977264000,
+          "correct": 14,
+          "complete": 14,
+          "critical": 0,
+          "calls": 14,
+          "median": 6311.5,
+          "p90": 7374,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 15915264,
+          "cold": 120268800,
+          "correct": 14,
+          "complete": 14,
+          "critical": 0,
+          "calls": 14,
+          "median": 5608.0,
+          "p90": 6650,
+          "timeouts": 0
+        }
+      }
+    },
+    "both_rounds": {
+      "astra": {
+        "cost": 4363481600,
+        "cold": 27494720000,
+        "correct": 200,
+        "complete": 200,
+        "critical": 0,
+        "calls": 200,
+        "median": 6078.5,
+        "p90": 7057,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 134890104,
+        "cold": 1619585400,
+        "correct": 191,
+        "complete": 200,
+        "critical": 0,
+        "calls": 200,
+        "median": 4226.5,
+        "p90": 5622,
+        "timeouts": 0
+      }
+    },
+    "shared_control": {
+      "astra": {
+        "cost": 2293353600,
+        "cold": 13731536000,
+        "correct": 100,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 6078.5,
+        "p90": 7013,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 1882648064,
+        "cold": 11874540800,
+        "correct": 100,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 5901.0,
+        "p90": 6708,
+        "timeouts": 0
+      }
+    }
+  },
+  "verified": {
+    "tasks": 100,
+    "repeats": 1,
+    "target": 0.18,
+    "primary": {
+      "astra": {
+        "cost": 2501592000,
+        "cold": 13640152000,
+        "correct": 100,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 6008.5,
+        "p90": 7150,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 96469548,
+        "cold": 1084384300,
+        "correct": 100,
+        "complete": 100,
+        "critical": 0,
+        "calls": 102,
+        "median": 4204.0,
+        "p90": 6992,
+        "timeouts": 0
+      },
+      "savings95": [
+        0.9432516585914135,
+        0.9738401275651691
+      ],
+      "p90_change95_ms": [
+        -1502,
+        998
+      ],
+      "cost_p": 9.999000099990002e-05,
+      "accuracy": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      },
+      "completion": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      }
+    },
+    "workflows": {
+      "docs": {
+        "observations": 29,
+        "astra": {
+          "cost": 690124800,
+          "cold": 3952896000,
+          "correct": 29,
+          "complete": 29,
+          "critical": 0,
+          "calls": 29,
+          "median": 6044,
+          "p90": 7576,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 31794948,
+          "cold": 370256900,
+          "correct": 29,
+          "complete": 29,
+          "critical": 0,
+          "calls": 30,
+          "median": 4651,
+          "p90": 6578,
+          "timeouts": 0
+        },
+        "fallbacks": 1
+      },
+      "ops": {
+        "observations": 24,
+        "astra": {
+          "cost": 599830400,
+          "cold": 3262384000,
+          "correct": 24,
+          "complete": 24,
+          "critical": 0,
+          "calls": 24,
+          "median": 6083.0,
+          "p90": 7184,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 28336032,
+          "cold": 329655200,
+          "correct": 24,
+          "complete": 24,
+          "critical": 0,
+          "calls": 25,
+          "median": 4578.5,
+          "p90": 6992,
+          "timeouts": 0
+        },
+        "fallbacks": 1
+      },
+      "code": {
+        "observations": 17,
+        "astra": {
+          "cost": 449380800,
+          "cold": 2321048000,
+          "correct": 17,
+          "complete": 17,
+          "critical": 0,
+          "calls": 17,
+          "median": 5532,
+          "p90": 6564,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 6400560,
+          "cold": 132279600,
+          "correct": 17,
+          "complete": 17,
+          "critical": 0,
+          "calls": 17,
+          "median": 3725,
+          "p90": 4447,
+          "timeouts": 0
+        },
+        "fallbacks": 0
+      },
+      "research": {
+        "observations": 16,
+        "astra": {
+          "cost": 425483200,
+          "cold": 2158040000,
+          "correct": 16,
+          "complete": 16,
+          "critical": 0,
+          "calls": 16,
+          "median": 5867.5,
+          "p90": 7150,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 6232800,
+          "cold": 124773600,
+          "correct": 16,
+          "complete": 16,
+          "critical": 0,
+          "calls": 16,
+          "median": 3707.5,
+          "p90": 4247,
+          "timeouts": 0
+        },
+        "fallbacks": 0
+      },
+      "load": {
+        "observations": 14,
+        "astra": {
+          "cost": 336772800,
+          "cold": 1945784000,
+          "correct": 14,
+          "complete": 14,
+          "critical": 0,
+          "calls": 14,
+          "median": 6366.5,
+          "p90": 6925,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 23705208,
+          "cold": 127419000,
+          "correct": 14,
+          "complete": 14,
+          "critical": 0,
+          "calls": 14,
+          "median": 5767.5,
+          "p90": 12119,
+          "timeouts": 0
+        },
+        "fallbacks": 0
+      }
+    },
+    "fallbacks": {
+      "fallbacks": 2,
+      "firstCost": 73016748,
+      "extraCost": 23452800
+    },
+    "local_solver": {
+      "count": 100,
+      "correct": 100,
+      "p90ns": 146708
+    }
+  },
+  "language": {
+    "tasks": 100,
+    "repeats": 1,
+    "target": 0.18,
+    "primary": {
+      "astra": {
+        "cost": 2840614400,
+        "cold": 14204864000,
+        "correct": 99,
+        "complete": 99,
+        "critical": 0,
+        "calls": 100,
+        "median": 8639.5,
+        "p90": 10294,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 150041372,
+        "cold": 993750300,
+        "correct": 83,
+        "complete": 100,
+        "critical": 0,
+        "calls": 101,
+        "median": 5553.5,
+        "p90": 7159,
+        "timeouts": 0
+      },
+      "savings95": [
+        0.9152353366406718,
+        0.9654178358299025
+      ],
+      "p90_change95_ms": [
+        -4278,
+        -1406
+      ],
+      "cost_p": 9.999000099990002e-05,
+      "accuracy": {
+        "gains": 1,
+        "losses": 17,
+        "p": 0.9999961853027344,
+        "upper": 0.24401675622436264
+      },
+      "completion": {
+        "gains": 1,
+        "losses": 0,
+        "p": 0.5,
+        "upper": 0.029513049607040015
+      }
+    },
+    "workflows": {
+      "docs": {
+        "observations": 30,
+        "astra": {
+          "cost": 975785600,
+          "cold": 4232720000,
+          "correct": 29,
+          "complete": 29,
+          "critical": 0,
+          "calls": 30,
+          "median": 8802.0,
+          "p90": 10873,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 32604468,
+          "cold": 254670900,
+          "correct": 26,
+          "complete": 30,
+          "critical": 0,
+          "calls": 30,
+          "median": 5574.0,
+          "p90": 7153,
+          "timeouts": 0
+        },
+        "fallbacks": 0
+      },
+      "ops": {
+        "observations": 24,
+        "astra": {
+          "cost": 646622400,
+          "cold": 3357816000,
+          "correct": 24,
+          "complete": 24,
+          "critical": 0,
+          "calls": 24,
+          "median": 7416.5,
+          "p90": 9196,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 59275172,
+          "cold": 340385700,
+          "correct": 23,
+          "complete": 24,
+          "critical": 0,
+          "calls": 25,
+          "median": 5091.0,
+          "p90": 7163,
+          "timeouts": 0
+        },
+        "fallbacks": 1
+      },
+      "code": {
+        "observations": 17,
+        "astra": {
+          "cost": 455496000,
+          "cold": 2396232000,
+          "correct": 17,
+          "complete": 17,
+          "critical": 0,
+          "calls": 17,
+          "median": 7416,
+          "p90": 9551,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 25940196,
+          "cold": 151894500,
+          "correct": 10,
+          "complete": 17,
+          "critical": 0,
+          "calls": 17,
+          "median": 5598,
+          "p90": 8789,
+          "timeouts": 0
+        },
+        "fallbacks": 0
+      },
+      "research": {
+        "observations": 15,
+        "astra": {
+          "cost": 314808000,
+          "cold": 2153400000,
+          "correct": 15,
+          "complete": 15,
+          "critical": 0,
+          "calls": 15,
+          "median": 9148,
+          "p90": 10141,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 14170428,
+          "cold": 125034300,
+          "correct": 10,
+          "complete": 15,
+          "critical": 0,
+          "calls": 15,
+          "median": 5044,
+          "p90": 6600,
+          "timeouts": 0
+        },
+        "fallbacks": 0
+      },
+      "load": {
+        "observations": 14,
+        "astra": {
+          "cost": 447902400,
+          "cold": 2064696000,
+          "correct": 14,
+          "complete": 14,
+          "critical": 0,
+          "calls": 14,
+          "median": 9768.0,
+          "p90": 12506,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 18051108,
+          "cold": 121764900,
+          "correct": 14,
+          "complete": 14,
+          "critical": 0,
+          "calls": 14,
+          "median": 6138.0,
+          "p90": 7159,
+          "timeouts": 0
+        },
+        "fallbacks": 0
+      }
+    },
+    "fallbacks": {
+      "fallbacks": 1,
+      "firstCost": 111378972,
+      "extraCost": 38662400
+    },
+    "latency_replay": {
+      "astra": {
+        "cost": 2840614400,
+        "cold": 14204864000,
+        "correct": 99,
+        "complete": 99,
+        "critical": 0,
+        "calls": 100,
+        "median": 8639.5,
+        "p90": 10294,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 2410763108,
+        "cold": 12261932900,
+        "correct": 99,
+        "complete": 99,
+        "critical": 0,
+        "calls": 100,
+        "median": 8017.5,
+        "p90": 10062,
+        "timeouts": 0
+      },
+      "savings95": [
+        0.1236407418708998,
+        0.18111144474763197
+      ],
+      "p90_change95_ms": [
+        -1094,
+        0
+      ],
+      "cost_p": 0.00029997000299970003,
+      "accuracy": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      },
+      "completion": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      }
+    },
+    "acceptance_two_sided_p": 0.00014495849609375
+  },
+  "selective": {
+    "tasks": 100,
+    "repeats": 1,
+    "target": 0.151,
+    "primary": {
+      "astra": {
+        "cost": 2370761600,
+        "cold": 14159152000,
+        "correct": 100,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 8217.0,
+        "p90": 10554,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 1727814408,
+        "cold": 9123457800,
+        "correct": 91,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 7346.0,
+        "p90": 9545,
+        "timeouts": 0
+      },
+      "savings95": [
+        0.07596812176733958,
+        0.4246564809968211
+      ],
+      "p90_change95_ms": [
+        -1559,
+        -231
+      ],
+      "cost_p": 0.007999200079992,
+      "accuracy": {
+        "gains": 0,
+        "losses": 9,
+        "p": 1.0,
+        "upper": 0.1517954286135935
+      },
+      "completion": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      }
+    },
+    "workflows": {
+      "docs": {
+        "observations": 30,
+        "astra": {
+          "cost": 673776000,
+          "cold": 4302320000,
+          "correct": 30,
+          "complete": 30,
+          "critical": 0,
+          "calls": 30,
+          "median": 8784.0,
+          "p90": 11080,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 945998400,
+          "cold": 4308968000,
+          "correct": 30,
+          "complete": 30,
+          "critical": 0,
+          "calls": 30,
+          "median": 8635.5,
+          "p90": 9617,
+          "timeouts": 0
+        },
+        "fallbacks": 0
+      },
+      "ops": {
+        "observations": 24,
+        "astra": {
+          "cost": 414288000,
+          "cold": 3313232000,
+          "correct": 24,
+          "complete": 24,
+          "critical": 0,
+          "calls": 24,
+          "median": 6902.5,
+          "p90": 9203,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 20375700,
+          "cold": 197246100,
+          "correct": 19,
+          "complete": 24,
+          "critical": 0,
+          "calls": 24,
+          "median": 4475.5,
+          "p90": 6159,
+          "timeouts": 0
+        },
+        "fallbacks": 0
+      },
+      "code": {
+        "observations": 17,
+        "astra": {
+          "cost": 591584000,
+          "cold": 2415584000,
+          "correct": 17,
+          "complete": 17,
+          "critical": 0,
+          "calls": 17,
+          "median": 7872,
+          "p90": 10166,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 419844800,
+          "cold": 2383928000,
+          "correct": 17,
+          "complete": 17,
+          "critical": 0,
+          "calls": 17,
+          "median": 7510,
+          "p90": 9489,
+          "timeouts": 0
+        },
+        "fallbacks": 0
+      },
+      "research": {
+        "observations": 15,
+        "astra": {
+          "cost": 321777600,
+          "cold": 2109784000,
+          "correct": 15,
+          "complete": 15,
+          "critical": 0,
+          "calls": 15,
+          "median": 8256,
+          "p90": 10942,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 328177600,
+          "cold": 2116184000,
+          "correct": 15,
+          "complete": 15,
+          "critical": 0,
+          "calls": 15,
+          "median": 8018,
+          "p90": 10318,
+          "timeouts": 0
+        },
+        "fallbacks": 0
+      },
+      "load": {
+        "observations": 14,
+        "astra": {
+          "cost": 369336000,
+          "cold": 2018232000,
+          "correct": 14,
+          "complete": 14,
+          "critical": 0,
+          "calls": 14,
+          "median": 9742.5,
+          "p90": 10749,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 13417908,
+          "cold": 117131700,
+          "correct": 10,
+          "complete": 14,
+          "critical": 0,
+          "calls": 14,
+          "median": 5697.0,
+          "p90": 6666,
+          "timeouts": 0
+        },
+        "fallbacks": 0
+      }
+    },
+    "fallbacks": {
+      "fallbacks": 0,
+      "firstCost": 1727814408,
+      "extraCost": 0
+    },
+    "latency_replay": {
+      "astra": {
+        "cost": 2370761600,
+        "cold": 14159152000,
+        "correct": 100,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 8217.0,
+        "p90": 10554,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 2014843508,
+        "cold": 12258051700,
+        "correct": 96,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 7656.0,
+        "p90": 10297,
+        "timeouts": 0
+      },
+      "savings95": [
+        0.12074605188397569,
+        0.18196795579264735
+      ],
+      "p90_change95_ms": [
+        -738,
+        0
+      ],
+      "cost_p": 0.00029997000299970003,
+      "accuracy": {
+        "gains": 0,
+        "losses": 4,
+        "p": 1.0,
+        "upper": 0.08919625015887983
+      },
+      "completion": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      }
+    },
+    "acceptance_two_sided_p": 0.00390625,
+    "selective_replay": {
+      "astra": {
+        "cost": 2370761600,
+        "cold": 14159152000,
+        "correct": 100,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 8217.0,
+        "p90": 10554,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 1620931208,
+        "cold": 9142065800,
+        "correct": 91,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 7313.5,
+        "p90": 10231,
+        "timeouts": 0
+      },
+      "savings95": [
+        0.27133461039990947,
+        0.361991968122492
+      ],
+      "p90_change95_ms": [
+        -877,
+        0
+      ],
+      "cost_p": 9.999000099990002e-05,
+      "accuracy": {
+        "gains": 0,
+        "losses": 9,
+        "p": 1.0,
+        "upper": 0.1517954286135935
+      },
+      "completion": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      }
+    }
+  },
+  "guarded": {
+    "tasks": 100,
+    "repeats": 1,
+    "target": 0.151,
+    "primary": {
+      "astra": {
+        "cost": 2615667200,
+        "cold": 14222144000,
+        "correct": 98,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 8098.0,
+        "p90": 10028,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 1779850008,
+        "cold": 10008210200,
+        "correct": 93,
+        "complete": 100,
+        "critical": 0,
+        "calls": 106,
+        "median": 7720.5,
+        "p90": 10748,
+        "timeouts": 0
+      },
+      "savings95": [
+        0.20686578564406888,
+        0.42190001469486027
+      ],
+      "p90_change95_ms": [
+        -563,
+        1197
+      ],
+      "cost_p": 0.00029997000299970003,
+      "accuracy": {
+        "gains": 1,
+        "losses": 6,
+        "p": 0.9921875,
+        "upper": 0.11498525560792089
+      },
+      "completion": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      }
+    },
+    "workflows": {
+      "docs": {
+        "observations": 30,
+        "astra": {
+          "cost": 822201600,
+          "cold": 4356384000,
+          "correct": 30,
+          "complete": 30,
+          "critical": 0,
+          "calls": 30,
+          "median": 8606.5,
+          "p90": 10595,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 801067200,
+          "cold": 4318712000,
+          "correct": 30,
+          "complete": 30,
+          "critical": 0,
+          "calls": 30,
+          "median": 8264.0,
+          "p90": 10837,
+          "timeouts": 0
+        },
+        "fallbacks": 0
+      },
+      "ops": {
+        "observations": 24,
+        "astra": {
+          "cost": 657092800,
+          "cold": 3350776000,
+          "correct": 22,
+          "complete": 24,
+          "critical": 0,
+          "calls": 24,
+          "median": 6618.5,
+          "p90": 8585,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 65576400,
+          "cold": 470082000,
+          "correct": 20,
+          "complete": 24,
+          "critical": 0,
+          "calls": 26,
+          "median": 3684.5,
+          "p90": 4195,
+          "timeouts": 0
+        },
+        "fallbacks": 2
+      },
+      "code": {
+        "observations": 17,
+        "astra": {
+          "cost": 360929600,
+          "cold": 2367816000,
+          "correct": 17,
+          "complete": 17,
+          "critical": 0,
+          "calls": 17,
+          "median": 7338,
+          "p90": 9098,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 484552000,
+          "cold": 2405832000,
+          "correct": 17,
+          "complete": 17,
+          "critical": 0,
+          "calls": 17,
+          "median": 7661,
+          "p90": 9135,
+          "timeouts": 0
+        },
+        "fallbacks": 0
+      },
+      "research": {
+        "observations": 15,
+        "astra": {
+          "cost": 451019200,
+          "cold": 2149528000,
+          "correct": 15,
+          "complete": 15,
+          "critical": 0,
+          "calls": 15,
+          "median": 8630,
+          "p90": 10028,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 338910400,
+          "cold": 2125944000,
+          "correct": 15,
+          "complete": 15,
+          "critical": 0,
+          "calls": 15,
+          "median": 9256,
+          "p90": 10602,
+          "timeouts": 0
+        },
+        "fallbacks": 0
+      },
+      "load": {
+        "observations": 14,
+        "astra": {
+          "cost": 324424000,
+          "cold": 1997640000,
+          "correct": 14,
+          "complete": 14,
+          "critical": 0,
+          "calls": 14,
+          "median": 9671.0,
+          "p90": 11253,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 89744008,
+          "cold": 687640200,
+          "correct": 11,
+          "complete": 14,
+          "critical": 0,
+          "calls": 18,
+          "median": 4374.0,
+          "p90": 13221,
+          "timeouts": 0
+        },
+        "fallbacks": 4
+      }
+    },
+    "fallbacks": {
+      "fallbacks": 6,
+      "firstCost": 1656747608,
+      "extraCost": 123102400
+    },
+    "latency_replay": {
+      "astra": {
+        "cost": 2615667200,
+        "cold": 14222144000,
+        "correct": 98,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 8098.0,
+        "p90": 10028,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 2380987208,
+        "cold": 12912144200,
+        "correct": 95,
+        "complete": 100,
+        "critical": 0,
+        "calls": 104,
+        "median": 7733.0,
+        "p90": 10028,
+        "timeouts": 0
+      },
+      "savings95": [
+        0.05932597288297403,
+        0.12179344329442765
+      ],
+      "p90_change95_ms": [
+        -528,
+        447
+      ],
+      "cost_p": 0.00039996000399960006,
+      "accuracy": {
+        "gains": 0,
+        "losses": 3,
+        "p": 1.0,
+        "upper": 0.07571079374983011
+      },
+      "completion": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      }
+    },
+    "acceptance_two_sided_p": 0.125,
+    "selective_replay": {
+      "astra": {
+        "cost": 2615667200,
+        "cold": 14222144000,
+        "correct": 98,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 8098.0,
+        "p90": 10028,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 1789470808,
+        "cold": 10031450200,
+        "correct": 93,
+        "complete": 100,
+        "critical": 0,
+        "calls": 106,
+        "median": 7344.0,
+        "p90": 10179,
+        "timeouts": 0
+      },
+      "savings95": [
+        0.23918393163454965,
+        0.399044992864405
+      ],
+      "p90_change95_ms": [
+        -545,
+        727
+      ],
+      "cost_p": 9.999000099990002e-05,
+      "accuracy": {
+        "gains": 1,
+        "losses": 6,
+        "p": 0.9921875,
+        "upper": 0.11498525560792089
+      },
+      "completion": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      }
+    },
+    "checks": {
+      "total": 38,
+      "missed": 10,
+      "caught": 4,
+      "slipped": 6,
+      "extra": 2,
+      "fixed": 3,
+      "harmed": 0
+    }
+  },
+  "semantic": {
+    "tasks": 100,
+    "repeats": 1,
+    "target": 0.151,
+    "primary": {
+      "astra": {
+        "cost": 2747436800,
+        "cold": 14356832000,
+        "correct": 100,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 8294.0,
+        "p90": 10019,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 891463428,
+        "cold": 4974007300,
+        "correct": 81,
+        "complete": 100,
+        "critical": 0,
+        "calls": 221,
+        "median": 8738.5,
+        "p90": 18501,
+        "timeouts": 0
+      },
+      "savings95": [
+        0.564431428109983,
+        0.7693426145756906
+      ],
+      "p90_change95_ms": [
+        6146,
+        11347
+      ],
+      "cost_p": 9.999000099990002e-05,
+      "accuracy": {
+        "gains": 0,
+        "losses": 19,
+        "p": 1.0,
+        "upper": 0.2662047288865405
+      },
+      "completion": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      }
+    },
+    "workflows": {
+      "docs": {
+        "observations": 30,
+        "astra": {
+          "cost": 796345600,
+          "cold": 4320800000,
+          "correct": 30,
+          "complete": 30,
+          "critical": 0,
+          "calls": 30,
+          "median": 8189.5,
+          "p90": 9267,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 304028864,
+          "cold": 1649016000,
+          "correct": 24,
+          "complete": 30,
+          "critical": 0,
+          "calls": 67,
+          "median": 8329.0,
+          "p90": 16921,
+          "timeouts": 0
+        },
+        "fallbacks": 8
+      },
+      "ops": {
+        "observations": 24,
+        "astra": {
+          "cost": 542857600,
+          "cold": 3381488000,
+          "correct": 24,
+          "complete": 24,
+          "critical": 0,
+          "calls": 24,
+          "median": 7342.0,
+          "p90": 9847,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 87035072,
+          "cold": 669502400,
+          "correct": 22,
+          "complete": 24,
+          "critical": 0,
+          "calls": 50,
+          "median": 7914.5,
+          "p90": 11120,
+          "timeouts": 0
+        },
+        "fallbacks": 2
+      },
+      "code": {
+        "observations": 17,
+        "astra": {
+          "cost": 542940800,
+          "cold": 2434064000,
+          "correct": 17,
+          "complete": 17,
+          "critical": 0,
+          "calls": 17,
+          "median": 7430,
+          "p90": 9391,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 263260660,
+          "cold": 1312122100,
+          "correct": 15,
+          "complete": 17,
+          "critical": 0,
+          "calls": 41,
+          "median": 13044,
+          "p90": 28961,
+          "timeouts": 0
+        },
+        "fallbacks": 7
+      },
+      "research": {
+        "observations": 15,
+        "astra": {
+          "cost": 358937600,
+          "cold": 2146944000,
+          "correct": 15,
+          "complete": 15,
+          "critical": 0,
+          "calls": 15,
+          "median": 8720,
+          "p90": 11385,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 25897128,
+          "cold": 248716200,
+          "correct": 11,
+          "complete": 15,
+          "critical": 0,
+          "calls": 30,
+          "median": 8455,
+          "p90": 9475,
+          "timeouts": 0
+        },
+        "fallbacks": 0
+      },
+      "load": {
+        "observations": 14,
+        "astra": {
+          "cost": 506355200,
+          "cold": 2073536000,
+          "correct": 14,
+          "complete": 14,
+          "critical": 0,
+          "calls": 14,
+          "median": 9710.5,
+          "p90": 10915,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 211241704,
+          "cold": 1094650600,
+          "correct": 9,
+          "complete": 14,
+          "critical": 0,
+          "calls": 33,
+          "median": 10906.0,
+          "p90": 20033,
+          "timeouts": 0
+        },
+        "fallbacks": 6
+      }
+    },
+    "fallbacks": {
+      "fallbacks": 23,
+      "firstCost": 105902388,
+      "extraCost": 634545600
+    },
+    "latency_replay": {
+      "astra": {
+        "cost": 2747436800,
+        "cold": 14356832000,
+        "correct": 100,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 8294.0,
+        "p90": 10019,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 2452323304,
+        "cold": 13377946600,
+        "correct": 95,
+        "complete": 100,
+        "critical": 0,
+        "calls": 119,
+        "median": 8308.5,
+        "p90": 10623,
+        "timeouts": 0
+      },
+      "savings95": [
+        0.046845855524606184,
+        0.165600632641573
+      ],
+      "p90_change95_ms": [
+        -228,
+        3398
+      ],
+      "cost_p": 0.0024997500249975004,
+      "accuracy": {
+        "gains": 0,
+        "losses": 5,
+        "p": 1.0,
+        "upper": 0.10225337764327452
+      },
+      "completion": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      }
+    },
+    "acceptance_two_sided_p": 3.814697265625e-06,
+    "selective_replay": {
+      "astra": {
+        "cost": 2747436800,
+        "cold": 14356832000,
+        "correct": 100,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 8294.0,
+        "p90": 10019,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 1996500776,
+        "cold": 10665961000,
+        "correct": 93,
+        "complete": 100,
+        "critical": 0,
+        "calls": 145,
+        "median": 8412.0,
+        "p90": 11385,
+        "timeouts": 0
+      },
+      "savings95": [
+        0.20147641876065847,
+        0.34398963171289065
+      ],
+      "p90_change95_ms": [
+        -236,
+        4484
+      ],
+      "cost_p": 9.999000099990002e-05,
+      "accuracy": {
+        "gains": 0,
+        "losses": 7,
+        "p": 1.0,
+        "upper": 0.12745801558297026
+      },
+      "completion": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      }
+    },
+    "checks": {
+      "total": 100,
+      "missed": 37,
+      "caught": 18,
+      "slipped": 19,
+      "extra": 5,
+      "fixed": 18,
+      "harmed": 0
+    },
+    "reviewer": {
+      "count": 98,
+      "cost": 151015440,
+      "caught": 16,
+      "missed": 35,
+      "passed": 77,
+      "invalid": 0,
+      "format": 2,
+      "misses_by_position": [
+        17,
+        2
+      ]
+    }
+  },
+  "cross": {
+    "tasks": 100,
+    "repeats": 1,
+    "target": 0.151,
+    "primary": {
+      "astra": {
+        "cost": 2457214400,
+        "cold": 14220312000,
+        "correct": 99,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 8092.0,
+        "p90": 10207,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 2574376020,
+        "cold": 12281193300,
+        "correct": 97,
+        "complete": 100,
+        "critical": 0,
+        "calls": 251,
+        "median": 17441.0,
+        "p90": 22881,
+        "timeouts": 0
+      },
+      "savings95": [
+        -0.23895476871421062,
+        0.12038201119023151
+      ],
+      "p90_change95_ms": [
+        11588,
+        13601
+      ],
+      "cost_p": 0.6902309769023097,
+      "accuracy": {
+        "gains": 1,
+        "losses": 3,
+        "p": 0.9375,
+        "upper": 0.07571079374983011
+      },
+      "completion": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      }
+    },
+    "workflows": {
+      "docs": {
+        "observations": 30,
+        "astra": {
+          "cost": 699395200,
+          "cold": 4217040000,
+          "correct": 30,
+          "complete": 30,
+          "critical": 0,
+          "calls": 30,
+          "median": 8293.5,
+          "p90": 9945,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 567904508,
+          "cold": 3170357500,
+          "correct": 28,
+          "complete": 30,
+          "critical": 0,
+          "calls": 72,
+          "median": 15858.5,
+          "p90": 20504,
+          "timeouts": 0
+        },
+        "fallbacks": 12
+      },
+      "ops": {
+        "observations": 23,
+        "astra": {
+          "cost": 494324800,
+          "cold": 3188008000,
+          "correct": 22,
+          "complete": 23,
+          "critical": 0,
+          "calls": 23,
+          "median": 6432,
+          "p90": 7962,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 670833508,
+          "cold": 2764115300,
+          "correct": 23,
+          "complete": 23,
+          "critical": 0,
+          "calls": 57,
+          "median": 15746,
+          "p90": 19212,
+          "timeouts": 0
+        },
+        "fallbacks": 12
+      },
+      "code": {
+        "observations": 17,
+        "astra": {
+          "cost": 481974400,
+          "cold": 2434384000,
+          "correct": 17,
+          "complete": 17,
+          "critical": 0,
+          "calls": 17,
+          "median": 7942,
+          "p90": 9811,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 451037096,
+          "cold": 2104773800,
+          "correct": 17,
+          "complete": 17,
+          "critical": 0,
+          "calls": 43,
+          "median": 17965,
+          "p90": 23027,
+          "timeouts": 0
+        },
+        "fallbacks": 9
+      },
+      "research": {
+        "observations": 15,
+        "astra": {
+          "cost": 397524800,
+          "cold": 2225416000,
+          "correct": 15,
+          "complete": 15,
+          "critical": 0,
+          "calls": 15,
+          "median": 9508,
+          "p90": 11959,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 296534704,
+          "cold": 1578183600,
+          "correct": 14,
+          "complete": 15,
+          "critical": 0,
+          "calls": 36,
+          "median": 12549,
+          "p90": 22178,
+          "timeouts": 0
+        },
+        "fallbacks": 6
+      },
+      "load": {
+        "observations": 15,
+        "astra": {
+          "cost": 383995200,
+          "cold": 2155464000,
+          "correct": 15,
+          "complete": 15,
+          "critical": 0,
+          "calls": 15,
+          "median": 8793,
+          "p90": 11006,
+          "timeouts": 0
+        },
+        "route": {
+          "cost": 588066204,
+          "cold": 2663763100,
+          "correct": 15,
+          "complete": 15,
+          "critical": 0,
+          "calls": 43,
+          "median": 22304,
+          "p90": 24210,
+          "timeouts": 0
+        },
+        "fallbacks": 13
+      }
+    },
+    "fallbacks": {
+      "fallbacks": 52,
+      "firstCost": 102586020,
+      "extraCost": 1454041600
+    },
+    "latency_replay": {
+      "astra": {
+        "cost": 2457214400,
+        "cold": 14220312000,
+        "correct": 99,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 8092.0,
+        "p90": 10207,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 2661285404,
+        "cold": 14728611100,
+        "correct": 99,
+        "complete": 100,
+        "critical": 0,
+        "calls": 128,
+        "median": 8293.5,
+        "p90": 21273,
+        "timeouts": 0
+      },
+      "savings95": [
+        -0.13040416653896636,
+        -0.041333607857650945
+      ],
+      "p90_change95_ms": [
+        7882,
+        12359
+      ],
+      "cost_p": 0.9999000099990001,
+      "accuracy": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      },
+      "completion": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      }
+    },
+    "acceptance_two_sided_p": 0.625,
+    "selective_replay": {
+      "astra": {
+        "cost": 2457214400,
+        "cold": 14220312000,
+        "correct": 99,
+        "complete": 100,
+        "critical": 0,
+        "calls": 100,
+        "median": 8092.0,
+        "p90": 10207,
+        "timeouts": 0
+      },
+      "route": {
+        "cost": 2837794112,
+        "cold": 14304718400,
+        "correct": 100,
+        "complete": 100,
+        "critical": 0,
+        "calls": 162,
+        "median": 9694.5,
+        "p90": 21947,
+        "timeouts": 0
+      },
+      "savings95": [
+        -0.2886820047204297,
+        -0.04394867970059546
+      ],
+      "p90_change95_ms": [
+        9129,
+        12889
+      ],
+      "cost_p": 0.9936006399360064,
+      "accuracy": {
+        "gains": 1,
+        "losses": 0,
+        "p": 0.5,
+        "upper": 0.029513049607040015
+      },
+      "completion": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0,
+        "upper": 0.029513049607040015
+      }
+    },
+    "checks": {
+      "total": 100,
+      "missed": 33,
+      "caught": 30,
+      "slipped": 3,
+      "extra": 22,
+      "fixed": 30,
+      "harmed": 0
+    },
+    "reviewer": {
+      "count": 99,
+      "cost": 1017748400,
+      "caught": 29,
+      "missed": 32,
+      "passed": 48,
+      "invalid": 0,
+      "format": 1,
+      "misses_by_position": [
+        4,
+        0
+      ]
+    }
+  }
+}

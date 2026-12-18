@@ -1,0 +1,8 @@
+# Only the installable dashboard belongs in Python package distributions.
+prune tests
+prune benchmarks
+prune research
+prune tools
+prune docs
+prune .github
+exclude memory.md

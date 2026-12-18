@@ -1,0 +1,10 @@
+# What these studies cannot establish
+
+- **Realized bill savings.** Public rates value the tokens consumed. Dedicated capacity cost, subscriptions and credits can change the bill. Cache conditions differed between calls. A no-cache calculation cannot predict cold execution time.
+- **General performance.** Tasks were short adaptations from one collection of workflows. Many share templates. The Sol study's 15 latency tasks came from one benchmark sweep. Correlation can narrow the reported intervals. Long conversations, tool use and downstream corrections were outside the experiment.
+- **Human agreement.** One AI grader made subjective decisions. In Self-review, 17 rejected final answers appeared first and two appeared second. In Sol, all four appeared first even though both routes appeared first equally often. Presentation order may matter. The draft diagnostics involve a later review of flagged drafts, with different information available.
+- **A causal ranking of reviewers.** Studies used different samples and ran at different times. Shared controls in replays remove variation on unchanged tasks. Replays cannot predict new executions or account for classification costs.
+- **A guarantee of no loss.** The zero-margin decision demands evidence of improvement. A baseline with perfect completion cannot be beaten on completion. Failure to win alone does not demonstrate a regression. Intervals are per metric and study, with no adjustment for repeated exploration.
+- **Independent replication of private trials.** Readers can recompute the public table and check aggregate identities. They cannot regrade private answers or reconstruct paired bootstrap draws from totals. The public examples are fictional and were never counted in the measured results.
+
+A stronger comparison would give the same held-out tasks to every reviewer, repeat under balanced cache conditions, include full tool-using workflows and calibrate blind grades against independent human judgments. It would set acceptable losses before collection.
