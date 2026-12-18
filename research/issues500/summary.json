@@ -1,0 +1,143 @@
+{
+  "adaptive": {
+    "fallbacks": 47,
+    "fixed": {
+      "cost": 8036988748,
+      "floor": 0.3772311081236822,
+      "gained": 3,
+      "lost": 4,
+      "p90": 8290,
+      "passed": 486,
+      "upper": 1193
+    },
+    "independent": {
+      "cost": 7731358348,
+      "floor": 0.3892219199575995,
+      "gained": 4,
+      "lost": 6,
+      "p90": 8240,
+      "passed": 485,
+      "upper": 1176
+    },
+    "referenceCost": 7791656000,
+    "tried": 266,
+    "wrong": 5
+  },
+  "baseline": {
+    "cost": 14216966400,
+    "p90": 7641,
+    "passed": 487
+  },
+  "correct": {
+    "fallbacks": 1,
+    "fixed": {
+      "cost": 13794806600,
+      "floor": 0.014652482952754097,
+      "gained": 0,
+      "lost": 0,
+      "p90": 7618,
+      "passed": 487,
+      "upper": 82
+    },
+    "independent": {
+      "cost": 12961805000,
+      "floor": 0.013733700933318903,
+      "gained": 1,
+      "lost": 2,
+      "p90": 7580,
+      "passed": 486,
+      "upper": 236
+    },
+    "referenceCost": 457742400,
+    "tried": 19,
+    "wrong": 0
+  },
+  "forecast": {
+    "fallbacks": 17,
+    "fixed": {
+      "cost": 10563933080,
+      "floor": 0.20979119973570723,
+      "gained": 1,
+      "lost": 3,
+      "p90": 7752,
+      "passed": 485,
+      "upper": 371
+    },
+    "independent": {
+      "cost": 9785977880,
+      "floor": 0.24751876153853866,
+      "gained": 2,
+      "lost": 5,
+      "p90": 7580,
+      "passed": 484,
+      "upper": 397
+    },
+    "referenceCost": 4269054400,
+    "tried": 150,
+    "wrong": 3
+  },
+  "off": {
+    "fallbacks": 0,
+    "fixed": {
+      "cost": 13792858612,
+      "floor": 0.014042913489784467,
+      "gained": 0,
+      "lost": 0,
+      "p90": 7596,
+      "passed": 487,
+      "upper": 1
+    },
+    "independent": {
+      "cost": 12961386612,
+      "floor": 0.013394858749941884,
+      "gained": 1,
+      "lost": 2,
+      "p90": 7579,
+      "passed": 486,
+      "upper": 211
+    },
+    "referenceCost": 433668800,
+    "tried": 17,
+    "wrong": 0
+  },
+  "on": {
+    "fallbacks": 6,
+    "fixed": {
+      "cost": 13857959856,
+      "floor": 0.0105277689427397,
+      "gained": 0,
+      "lost": 0,
+      "p90": 7746,
+      "passed": 487,
+      "upper": 253
+    },
+    "independent": {
+      "cost": 13087531056,
+      "floor": 0.003824389494742515,
+      "gained": 1,
+      "lost": 2,
+      "p90": 7612,
+      "passed": 486,
+      "upper": 353
+    },
+    "referenceCost": 573283200,
+    "tried": 19,
+    "wrong": 0
+  },
+  "hindsight": {
+    "rejected": {
+      "extra": 47,
+      "savings": 0.4617,
+      "passed": 485,
+      "change": -343,
+      "upper": -34
+    },
+    "errors": {
+      "extra": 52,
+      "savings": 0.4503,
+      "passed": 489,
+      "change": -324,
+      "upper": 10
+    }
+  }
+}

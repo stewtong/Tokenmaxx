@@ -19,6 +19,7 @@ jobs:
       - run: python -B -m unittest discover -s tests
       - run: python -B -m benchmarks.runner.report --check
       - run: python -B -m benchmarks.runner.ceiling
+      - run: python -B -m benchmarks.runner.issues
       - run: python -B -m tokenmaxx benchmark --check benchmarks/public-dataset/scorecard.json
       - run: python -B -m benchmarks.runner
       - run: python -m pip install .

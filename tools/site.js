@@ -27,15 +27,15 @@ const publicDemo=(()=>{
  const result=k=>{const s=data.studies[k];return s.primary||s.selected_in_sample||s.solo};
  const command='uvx --from git+https://github.com/stewtong/Tokenmaxx tokenmaxx';
  const protocol=repo+'/blob/main/benchmarks/protocol.md';
- const tab=()=>['#replay','#rules'].includes(location.hash)?location.hash.slice(1):'cup';
- const tabs=()=>'<div class="cupTabs" role="group" aria-label="Evidence">'+[['cup','Published studies'],['replay','Public replay'],['rules','Award rules']].map(([id,name])=>'<a href="#'+id+'" '+(tab()===id?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</div>';
+ const tab=()=>['#studies','#replay','#rules'].includes(location.hash)?location.hash.slice(1):'cup';
+ const tabs=()=>'<div class="cupTabs" role="group" aria-label="Evidence">'+[['cup','Issues 500'],['studies','Earlier studies'],['replay','Public replay'],['rules','Award rules']].map(([id,name])=>'<a href="#'+id+'" '+(tab()===id?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</div>';
  const title=k=>({language:'Format check',cross:'Sol review',semantic:'Self-review',selective:'Selective',guarded:'Guarded'})[k]||studies[k][0];
  const count=()=>sum(open,k=>data.studies[k].tasks);
  const lost=()=>open.filter(k=>passes(result(k))<0).length;
  function setup(type){
   const install=type==='install';
   if(type==='replay'){
-   const cmd=command.replace('Tokenmaxx tokenmaxx','Tokenmaxx@v0.3.0 tokenmaxx')+' benchmark';
+   const cmd=command.replace('Tokenmaxx tokenmaxx','Tokenmaxx@v0.4.0 tokenmaxx')+' benchmark';
    modal('Reproduce the public simulation','<p>Run with uv and Git. The example generates the same 500 tasks and 3,000 scripted calls locally, then scores all six routes. It makes no inference requests.</p><div class="cmd"><code id="command">'+cmd+'</code><button id="copy">Copy</button></div><p>Append <code>--export ../cup-example</code> to save the plan, call records and scorecard in a new directory.</p><a class="action" href="'+protocol+'">Read the protocol'+icon('right')+'</a>');
    wireCopy(cmd);return;
   }
@@ -58,10 +58,11 @@ const publicDemo=(()=>{
  function decorate(){
   const inCup=view==='cup', meta=document.querySelector('.heading .meta');
   if(inCup){
-   meta.textContent=tab()==='rules'?'Version 0.3.0 applies to newly registered comparisons.':tab()==='replay'?'Offline simulation with scripted answers, usage and timing.':count()+' open-ended tasks. Astra alone passed more tasks in '+lost()+' of '+open.length+' studies.';
+   meta.textContent=tab()==='cup'?'Issues 500 · Select the historical fix for each SWE-bench issue from six excerpts or choose none.':tab()==='rules'?'Version 0.3.0 applies to newly registered comparisons.':tab()==='replay'?'Offline simulation with scripted answers, usage and timing.':count()+' open-ended tasks. Astra alone passed more tasks in '+lost()+' of '+open.length+' studies.';
    document.querySelector('.heading').insertAdjacentHTML('beforeend','<div class="join"><button class="outline" data-join="cup">Run your own Cup</button><button class="install" data-join="install">Install locally'+icon('right')+'</button></div>');
    for(const btn of document.querySelectorAll('[data-join]'))btn.onclick=()=>setup(btn.dataset.join);
-   if(tab()!=='cup')for(const t of document.querySelectorAll('#screen table')){
+   if(tab()==='cup')issues500.bind();
+   if(tab()!=='studies')for(const t of document.querySelectorAll('#screen table')){
     t.classList.add('mobileRows');
     for(const r of t.tBodies[0].rows)for(const cell of r.cells)cell.dataset.label=t.tHead.rows[0].cells[cell.cellIndex].textContent;
    }
@@ -131,7 +132,7 @@ const publicDemo=(()=>{
    const r=d.results[k];
    return [name,pct(r.lower,1),pct(r.quality.upper,1),pct(r.completion.upper,1),signed(r.upper_ms)+' ms',r.attempts,usd(r.candidate.cost)];
   });
-  return '<section class="hero race sim"><div><span class="gold">'+icon('cup')+'Simulation · No awards</span><h2>Six routes, one task set</h2><p>All five alternatives share the same drafts and direct Astra baseline. Scripted mistakes, costs and delays show how the checks work. These figures cannot predict model performance.</p></div><button class="outline" data-setup="replay">Reproduce locally'+icon('right')+'</button></section>'+
+  return '<section class="hero race sim"><div><span class="gold">'+icon('cup')+'Simulation · No awards</span><h2>Astra and five alternatives</h2><p>All five alternatives share the same drafts and direct Astra baseline. Scripted mistakes, costs and delays show how the checks work. These figures cannot predict model performance.</p></div><button class="outline" data-setup="replay">Reproduce locally'+icon('right')+'</button></section>'+
     '<section class="box">'+cap('500 identical tasks per route','<a class="action" href="#rules">See award rules'+icon('right')+'</a>')+
     '<div class="table"><table><thead><tr><th>Simulated route</th><th>Savings</th><th>Passes vs Astra</th><th>p90 change</th><th>Fallbacks</th><th>Failed checks</th></tr></thead><tbody>'+runs+'</tbody></table></div>'+
     '<p class="explain">Each task has an exact answer. Two checks must agree on the key before scoring. Negative time means faster. All rates use the public price snapshot.</p></section>'+
@@ -154,6 +155,7 @@ const publicDemo=(()=>{
    '<p class="explain">The published results retain their original rules. These checks use public counts. Private answers cannot be regraded from the totals.</p></section>';
  }
  function cup(){
+  if(tab()==='cup')return tabs()+issues500.view(data.issues,archive);
   if(tab()==='replay')return tabs()+replay();
   if(tab()==='rules')return tabs()+rules();
   const d=data.studies[current], c=result(current);

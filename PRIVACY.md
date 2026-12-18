@@ -14,7 +14,7 @@ The public benchmark needs no provider connection. Only an adapter you supply ca
 
 ## What ships?
 
-The public summary contains numerical study and workflow totals, uncertainty estimates and diagnostic counts. The three approved JSON files are the historical aggregate table, fictional examples and simulated scorecard. The source archive excludes all local evidence. Its builder uses an explicit file list, verifies all three data files by digest, rejects links and checks for common disclosure patterns. A scan cannot detect every sensitive string. Inspect all new text and data before distribution.
+The public summary contains numerical study and workflow totals, uncertainty estimates and diagnostic counts. The four approved JSON files contain Issues 500 aggregates, the earlier study totals, fictional examples and the simulated scorecard. The Issues 500 export excludes issue IDs, excerpts, answers, per-task measurements and model traces. The source archive excludes all local evidence. Its builder uses an explicit file list, verifies all four data files by digest, rejects links and checks for common disclosure patterns. A scan cannot detect every sensitive string. Inspect all new text and data before distribution.
 
 To prepare a clean source tree, run `python3 -B tools/release.py --zip /path/outside/checkout/tokenmaxx.zip` with a new destination. Inspect the archive before sharing. The builder preserves the local working directory. Publish only from a clean export.
 

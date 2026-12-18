@@ -1,0 +1,54 @@
+.ixhero,.ixcard{font-variant-numeric:tabular-nums}
+.ixhero{padding:24px 32px;color:#d6e5ff;background:linear-gradient(116deg,#0b1f48,#183c81);border-radius:18px}
+.ixrow,.ixstamp,.ixswitch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ixrow{justify-content:space-between}
+.ixstamp{font-weight:650;color:#ffdc87;font-size:16px}
+.ixstamp svg{width:21px;height:21px}
+.ixnumbers,.ixgrid,.ixflow{display:grid;gap:20px}
+.ixnumbers{grid-template-columns:1.1fr 1fr 1fr;margin:24px 0}
+.ixnumbers>div{display:grid;gap:4px;font-size:15px}
+.ixnumbers>div+div{border-left:1px solid #ffffff36;padding-left:32px}
+.ixnumbers strong{font-size:clamp(30px,3.7vw,52px);line-height:1.2;letter-spacing:-.04em;color:white;font-weight:630}
+.ixnumbers>div:first-child strong{color:#7ef0d1}
+.ixhero p{border-top:1px solid #ffffff36;padding-top:16px;color:white;font-size:16px}
+.ixgrid{grid-template-columns:1.55fr 1fr}
+.ixcard p{color:var(--mut);line-height:1.55;margin:12px 0 0}
+.ixcard p b{color:var(--ink);font-size:15px}
+.ixcard .action{margin-top:16px}
+.ixswitch{background:var(--soft);border-radius:10px;padding:4px;gap:2px;width:fit-content}
+p+.ixswitch{margin-top:16px}
+.ixswitch button{font-weight:620;color:var(--mut);font-size:13px;padding:7px 10px;border-radius:7px}
+.ixswitch button[aria-pressed=true],.ixswitch button:hover{background:var(--paper);color:var(--brand);box-shadow:0 1px 3px #10234320}
+.ixchart{margin-top:18px}
+.ixcols,.ixchart button{display:grid;grid-template-columns:110px 1fr 70px 65px 92px;gap:8px;text-align:right;align-items:center;padding:9px 12px;width:100%}
+.ixcols{font-size:12px;color:var(--mut);font-weight:600}
+.ixcols span:first-child,.ixchart button span:first-child{text-align:left;font-weight:650}
+.ixaxis{text-align:left;padding-left:30.2%;white-space:nowrap}
+.ixchart button{border-radius:10px;border:1px solid transparent;font-size:15px}
+.ixchart button[aria-pressed=true],.ixchart button:hover{background:var(--soft);border-color:var(--line);color:var(--brand)}
+.ixchart small{display:block;font-size:12px;color:var(--mut);font-weight:450}
+.ixbar{background:var(--line);border-radius:4px;position:relative;height:13px}
+.ixbar i{display:block;height:100%;background:var(--b);border-radius:4px}
+.ixbar:after{content:"";position:absolute;left:30.2%;top:-8px;bottom:-8px;border-left:2px dashed var(--ink)}
+.ixchecks{margin:14px 0}
+.ixchecks>div{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:14px 0}
+.ixchecks strong{margin-left:auto;white-space:nowrap}
+.ixchecks b{padding:3px 8px;border-radius:6px;background:var(--soft);font-size:12px}
+.ixok{color:var(--good)}.ixfail{color:var(--warn)}
+.ixflow{grid-template-columns:repeat(4,1fr);margin:18px 0;color:var(--mut);font-size:13px}
+.ixflow strong{display:block;font-size:26px;color:var(--ink)}
+.ixcard button:focus-visible,.cupTabs a:focus-visible{outline:3px solid var(--brand)}
+@media(max-width:1160px){.ixgrid{grid-template-columns:1.4fr 1fr}.ixcols,.ixchart button{grid-template-columns:102px 1fr 64px 56px 80px;gap:6px;padding:8px}.ixaxis{padding:0;text-align:center}}
+@media(max-width:990px){.ixgrid{grid-template-columns:1fr}.ixnumbers>div+div{padding-left:16px}.ixnumbers>div{font-size:13px}}
+@media(max-width:680px){
+ .cupTabs{display:grid;grid-template-columns:1fr 1fr}.cupTabs a{font-size:13px}
+ .ixhero,.ixcard{padding:18px}.ixhero .ixrow{font-size:12px}.ixstamp{font-size:14px}
+ .ixnumbers{grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+ .ixnumbers>div:first-child{grid-column:1/-1}.ixnumbers>div:nth-child(2){border:none;padding:0}
+ .ixnumbers strong{font-size:clamp(20px,5.6vw,32px)}.ixnumbers>div:first-child strong{font-size:40px}
+ .ixhero p{font-size:14px}.ixcols,.ixchart button{grid-template-columns:1fr 19% 17% 23%;padding:9px 3px;gap:3px}
+ .ixaxis,.ixbar{display:none}.ixcols,.ixchart small{font-size:11px}.ixchart button,.ixchecks{font-size:clamp(11px,3.2vw,14px)}
+ .ixflow{grid-template-columns:1fr 1fr;gap:9px}.ixswitch button{font-size:clamp(11px,3vw,13px);padding:7px 5px}
+ .ixchecks>div{gap:6px}
+}
+@media print{.ixhero,.ixhero *{color:black!important}.ixgrid{display:block}.ixcard{break-inside:avoid}.ixbar i{print-color-adjust:exact}}

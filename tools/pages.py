@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from benchmarks.runner.ceiling import analyze
+from benchmarks.runner.issues import compare
 from tokenmaxx.demo import fixtures
 from tools.release import ROOT, RISK, collect
 
@@ -32,17 +33,19 @@ def build():
     # Use the bytes verified by the release checker, including the pinned data digest.
     files = collect(ROOT)
     studies = json.loads(files["research/results/studies.json"])
+    issues = json.loads(files["research/issues500/summary.json"])
+    bounds = {r["route"] + r["control"]: r["loss_upper"] for r in compare(issues)}
     ceiling = analyze(studies)
     replay = json.loads(files["benchmarks/public-dataset/scorecard.json"])
     if replay["simulated"] is not True or any(r["award"] for r in replay["results"].values()):
         raise ValueError("Only the public simulation can be embedded")
-    payload = json.dumps(dict(sample(), studies=studies, replay=replay, ceiling=ceiling), separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
+    payload = json.dumps(dict(sample(), issues=issues, lossBounds=bounds, studies=studies, replay=replay, ceiling=ceiling), separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
     html = files["tokenmaxx/index.html"].decode()
-    style = files["tokenmaxx/style.css"] + b"\n" + files["tools/site.css"]
+    style = files["tokenmaxx/style.css"] + b"\n" + files["tools/site.css"] + b"\n" + files["tools/issues.css"]
     # Share the local viewer but supply only the public results renderer.
     client = b"\n".join(files[name] for name in (
         "tokenmaxx/savings.js",
-        "tools/site.js", "tokenmaxx/app.js",
+        "tools/issues.js", "tools/site.js", "tokenmaxx/app.js",
     ))
     for key, value in (("STYLE", style.decode()), ("CLIENT", client.decode()), ("DATA", payload)):
         marker = "/*" + key + "*/"

@@ -37,6 +37,7 @@ sessions/
 *.bak
 *.tmp
 !research/results/studies.json
+!research/issues500/summary.json
 !benchmarks/public-dataset/examples.json
 !docs/token-cup.png
 !benchmarks/public-dataset/scorecard.json

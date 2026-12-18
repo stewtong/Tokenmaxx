@@ -8,8 +8,9 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PREVIEW = "docs/token-cup.png"
-PREVIEW_SHA = "24000bad3af8bb10f978eeea333fa58d4e8bb1070fb22741a2eee09be68038d1"
+PREVIEW_SHA = "0f10fe808ead0545e687acaa7c0668f289101a033e315d2044879df441d71e3b"
 DATA = {
+    "research/issues500/summary.json": "58529685767540c3ac5b080ed61109770908fc7900e485c4964fc79886d456f8",
     "benchmarks/public-dataset/scorecard.json": "c0645aee5eba1a6dfe6320d76872976a641d375b0fe484106d471cf9c75ee2f9",
     "research/results/studies.json": "f7fdfa10bf0f983045ff5c753e2ee5403fcb5c8d2327f0dbaa17bac3db2f8b07",
     "benchmarks/public-dataset/examples.json": "ea30e190faf55bf30556225dbb251620e00695a2937ad98c58c6c9145f7b9928",
@@ -36,6 +37,11 @@ FILES = {
     "benchmarks/protocol.md",
     "tests/test_protocol.py",
     "tools/pages.py",
+    "benchmarks/runner/issues.py",
+    "research/issues500/README.md",
+    "tests/test_issues.py",
+    "tools/issues.js",
+    "tools/issues.css",
     "tools/site.js",
     "tools/site.css",
     "tests/test_pages.py",
