@@ -69,7 +69,7 @@ function savings(){
  out+='<div class="box pad"><div class="headrow"><h2>Is dedicated DSV4.1 worth it?</h2>'+switches(['This Mac','Shared endpoint'],shared?scope:'This Mac')+'</div>';
  if(sample.priced){
  out+='<div class="decision"><div><h3>Hosting savings are unknown</h3><p>Both routes use the same public rate. This comparison measures the model price difference only.</p></div><div>'+
- row('Dedicated at the 1017 proxy rate',dollars(sample.cost))+row('Same traffic on '+base,dollars(sample[compare]))+row('Model price difference',dollars(sample[compare]-sample.cost))+row('Priced requests',fmt(sample.priced)+' of '+fmt(sample.calls))+'</div></div>';
+ row((sample===shared?'Shared endpoint':'Dedicated')+' at the 1017 proxy rate',dollars(sample.cost))+row('Same traffic on '+base,dollars(sample[compare]))+row('Model price difference',dollars(sample[compare]-sample.cost))+row('Priced requests',fmt(sample.priced)+' of '+fmt(sample.calls))+'</div></div>';
  out+='<p class="explain">'+(sample===shared?'Shared observer traffic includes other clients and may include benchmarks. It overlaps this Mac. Never add the two totals.':'This Mac includes local automated traffic. ')+(shared?'':' Full shared coverage is unavailable for this period.')+' Token Factory lists Flash 1017. The dedicated route also served 1214, which has no verified public rate here. All dedicated estimates use 1017 as a proxy.</p>';
  out+='<p>Token prices alone give no reason to prefer dedicated hosting. Compare latency, reliability and correctness on matched tasks before choosing a route.</p>';
  }else out+='<p>No priced dedicated requests in this period.</p>';

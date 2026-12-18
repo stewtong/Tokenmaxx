@@ -31,6 +31,12 @@ h3{font-size:15px;font-weight:600}
 .switch{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
 .switch button{padding:7px 14px;color:var(--mut);font-weight:550;font-size:13px;border-radius:7px}
 .switch button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.cupSwitch button:first-child{display:inline-flex;align-items:center;justify-content:center;gap:6px;position:relative}
+.latestTag{flex:none;padding:1px 5px;border-radius:4px;background:var(--soft);color:var(--brand);font-size:10px;font-weight:650;line-height:1.4}
+.switch button[aria-pressed=true] .latestTag{background:var(--paper);color:var(--ink)}
+@media(min-width:941px){.cupSwitch button{padding:7px 10px;white-space:nowrap}.cupSwitch button:first-child{margin-right:9px}.cupSwitch button:first-child:after{content:"";position:absolute;right:-7px;top:6px;bottom:6px;width:1px;background:var(--line)}}
+@media(min-width:941px) and (max-width:1040px){.cupSwitch button{padding:7px}}
+@media(max-width:660px){.cupSwitch button:first-child{gap:4px}.latestTag{font-size:9px;padding:0 4px}}
 .deck{display:grid;gap:20px}
 .hero{background:linear-gradient(105deg,#102355,#173982 78%,#1d4497);color:white;border-radius:19px;padding:28px 32px;display:grid;grid-template-columns:32% 1fr;gap:32px;align-items:center;position:relative;overflow:hidden;isolation:isolate}
 .hero:before{content:"";position:absolute;width:750px;height:450px;left:-405px;top:60%;transform:rotate(23deg);background:repeating-radial-gradient(ellipse at center,transparent 0 9px,#92adff24 10px,transparent 11px);z-index:-1}

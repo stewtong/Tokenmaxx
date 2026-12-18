@@ -34,7 +34,7 @@ const tile=(title,value,note)=>'<div class="box pad"><h3>'+title+'</h3><div clas
 const action=(title,id)=>'<button class="action" data-action="'+id+'">'+title+icon('right')+'</button>';
 const link=(title,id)=>'<a class="action" '+(id==='cup'?'data-cup ':'')+'href="#'+id+'">'+title+icon('right')+'</a>';
 const periods={Day:'Latest day',Week:'Last 7 days',Month:'Month to date'};
-const switches=(names,chosen)=>'<div class="switch">'+names.map(n=>'<button data-choice="'+n+'" aria-pressed="'+(n===chosen)+'">'+(periods[n]||n)+'</button>').join('')+'</div>';
+const switches=(names,chosen,latest)=>'<div class="switch'+(latest?' cupSwitch':'')+'">'+names.map((n,i)=>'<button data-choice="'+n+'" aria-pressed="'+(n===chosen)+'">'+(periods[n]||n)+(latest&&i===0?' <span class="latestTag">Latest</span>':'')+'</button>').join('')+'</div>';
 let period=data.exportKind?'Month':'Week',view='overview',track=data.competition?.cross?'Sol':data.competition?.semantic?'Semantic':data.competition?.guarded?'Guarded':data.competition?.selective?'Selective':data.competition?.language?'Judgment':data.competition?.verified?'Verified':data.competition?.daily?'Daily 100':data.competition?.holdout?'Holdout':data.competition?.routing?.length?'Routing':data.competition?'Models':'Workflows',model='',day='',page=0,from,days,rs,shown;
 const end=data.end,defaultTrack=track;
 function modal(title,body){
@@ -116,7 +116,7 @@ function runs(){
  const picker=(name,values,v)=>'<select aria-label="Filter by '+name+'" id="'+name+'"><option value="">All '+name+'s</option>'+values.map(x=>'<option '+(x===v?'selected':'')+'>'+x+'</option>').join('')+'</select>';
  const select=(id,label,values,current)=>'<select id="'+id+'" aria-label="'+label+'">'+values.map(([value,text])=>'<option value="'+value+'" '+(value===current?'selected':'')+'>'+text+'</option>').join('')+'</select>';
  const q=search.trim().toLowerCase();
- shown=rs.filter(r=>(!model||r[2]===model)&&(!day||r[1]===day)&&(!q||[r[0],r[1],r[2]].join(' ').toLowerCase().includes(q)));
+ shown=rs.filter(r=>(!model||r[2]===model)&&(!day||r[1]===day)&&(!q||[r[0],r[1],r[2],date(r[1]),date(r[1],true)].join(' ').toLowerCase().includes(q)));
  if(sort==='tokens')shown.sort((a,b)=>b[4]+b[6]-a[4]-a[6]);
  if(sort==='cost')shown.sort((a,b)=>(unitCost(b)??-1)-(unitCost(a)??-1));
  if(sort==='requests')shown.sort((a,b)=>b[3]-a[3]);
@@ -264,6 +264,7 @@ document.querySelector('.skip').onclick=e=>{e.preventDefault();$('main').focus()
 document.addEventListener('click',e=>{if(e.target.closest('a[data-cup]'))track=defaultTrack});
 window.onhashchange=()=>{
  const onNav=document.activeElement.closest('nav a');
+ if($('modal').open)$('modal').close();
  if(location.hash!=='#runs')reset();
  render();
  if(!onNav)$('main').focus({preventScroll:true});

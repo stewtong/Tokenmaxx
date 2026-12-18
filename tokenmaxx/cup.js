@@ -5,7 +5,7 @@ const secs = n => (n/1000).toFixed(2)+'s';
 const cupName = k => ({direct:'Astra',solo:'DSV4.1',review:'DSV4.1 + Astra review'})[k];
 const cupArm = () => track==='Models'?'solo':'review';
 const cupVerdict = r => r.reason|| (r.critical?'Critical error':r.timeout?'Timeout':!r.complete?'Incomplete':r.correct?'Correct':'Incorrect');
-const cupTabs=c=>switches(c.language?[...(c.cross?['Sol']:[]),...(c.semantic?['Semantic']:[]),...(c.guarded?['Guarded']:[]),...(c.selective?['Selective']:[]),'Judgment','Verified','Daily 100','Holdout','Routing','Models','Workflows']:c.verified?['Verified','Daily 100','Holdout','Routing','Models','Workflows']:c.daily?['Daily 100','Holdout','Routing','Models','Workflows']:c.holdout?['Holdout','Routing','Models','Workflows']:c.routing?.length?['Routing','Models','Workflows']:['Models','Workflows'],track);
+const cupTabs=c=>switches(c.language?[...(c.cross?['Sol']:[]),...(c.semantic?['Semantic']:[]),...(c.guarded?['Guarded']:[]),...(c.selective?['Selective']:[]),'Judgment','Verified','Daily 100','Holdout','Routing','Models','Workflows']:c.verified?['Verified','Daily 100','Holdout','Routing','Models','Workflows']:c.daily?['Daily 100','Holdout','Routing','Models','Workflows']:c.holdout?['Holdout','Routing','Models','Workflows']:c.routing?.length?['Routing','Models','Workflows']:['Models','Workflows'],track,true);
 function measuredCup(){
  if(track==='Sol'||track==='Semantic'||track==='Guarded'||track==='Selective')return selectiveCup(data.competition);
  if(track==='Judgment')return languageCup(data.competition);
