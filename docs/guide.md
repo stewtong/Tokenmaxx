@@ -1,6 +1,16 @@
-# Local dashboard and trial imports
+# Tokenmaxx | Token Cup
 
-For the public benchmark, start with the [research archive](../research/README.md). The instructions below describe local evidence you collect yourself. All commands assume the project root. The capture and recording commands use POSIX file locks.
+## Run a headless comparison
+
+With uv and Git on macOS or Linux, run the fictional sample without installing a permanent command. Token Cup prints the HTML and CSV paths. Expect `40.0% less` and one fewer pass.
+
+```sh
+uvx --from git+https://github.com/stewtong/Tokenmaxx@v0.4.0 tokenmaxx cup --no-open
+```
+
+For automation, the [agent quickstart](../README.md#for-ai-agents) also scores the CSV. If you [install the CLI](../README.md#run-locally) and the shell cannot find it, run `export PATH="$(uv tool dir --bin):$PATH"` in that shell.
+
+For the public benchmark, start with the [research archive](../research/README.md). The instructions below describe local evidence you collect yourself. Run the source checkout examples from the project root. The capture and recording commands use POSIX file locks.
 
 ## Start with your own data
 

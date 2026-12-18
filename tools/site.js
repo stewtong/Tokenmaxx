@@ -25,7 +25,8 @@ const publicDemo=(()=>{
  const passes=c=>c.route.correct-c.astra.correct;
  const signed=n=>(n>0?'+':'')+n;
  const result=k=>{const s=data.studies[k];return s.primary||s.selected_in_sample||s.solo};
- const command='uvx --from git+https://github.com/stewtong/Tokenmaxx tokenmaxx';
+ const source='git+'+repo+'@v0.4.0';
+ const command='uvx --from '+source+' tokenmaxx';
  const protocol=repo+'/blob/main/benchmarks/protocol.md';
  const tab=()=>['#studies','#replay','#rules'].includes(location.hash)?location.hash.slice(1):'cup';
  const tabs=()=>'<div class="cupTabs" role="group" aria-label="Evidence">'+[['cup','Issues 500'],['studies','Earlier studies'],['replay','Public replay'],['rules','Award rules']].map(([id,name])=>'<a href="#'+id+'" '+(tab()===id?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</div>';
@@ -35,18 +36,21 @@ const publicDemo=(()=>{
  function setup(type){
   const install=type==='install';
   if(type==='replay'){
-   const cmd=command.replace('Tokenmaxx tokenmaxx','Tokenmaxx@v0.4.0 tokenmaxx')+' benchmark';
+   const cmd=command+' benchmark';
    modal('Reproduce the public simulation','<p>Run with uv and Git. The example generates the same 500 tasks and 3,000 scripted calls locally, then scores all six routes. It makes no inference requests.</p><div class="cmd"><code id="command">'+cmd+'</code><button id="copy">Copy</button></div><p>Append <code>--export ../cup-example</code> to save the plan, call records and scorecard in a new directory.</p><a class="action" href="'+protocol+'">Read the protocol'+icon('right')+'</a>');
    wireCopy(cmd);return;
   }
-  const code=command+(install?'':' cup');
-  const details=install?'<p>Run this in a terminal with uv and Git on macOS or Linux. It reads recent local Codex usage and opens a private report. Without sessions, you get a fictional Cup example.</p>':
-   '<p>Run this with uv and Git to open a scored example and create pairs.csv locally. Each task needs two USD costs, two pass grades (0 or 1) and two times in milliseconds.</p>';
-  modal(install?'Run Tokenmaxx locally':'Run your own Cup',details+
-   '<div class="cmd"><code id="command">'+code+'</code><button id="copy">Copy</button></div>'+
-   (install?'<p>Claude Code, Cursor and OpenCode users can choose an export file instead. Add <code>--no-open</code> for a terminal-only run.</p>':
-   '<p>Replace the example rows with your results. Run the command again with the file path after <code>cup</code>. Include checks, retries and fallback in each total.</p>')+
-   '<p>Only the app download needs a connection. Your data stays on your machine.</p><a class="action" href="'+repo+'#run-locally">Installation and examples'+icon('right')+'</a>');
+  const code=install?'uv tool install '+source+'\nexport PATH="$(uv tool dir --bin):$PATH"':command+' cup --no-open';
+  const details=install?
+   'Install the CLI with uv and Git on macOS or Linux. Run both lines in the same shell so it can find the executable.':
+   'Score four fictional tasks with uv and Git on macOS or Linux. This one-off command leaves your browser closed and skips your personal sessions.';
+  const help=install?
+   'Run <code>tokenmaxx cup</code> for the sample or <code>tokenmaxx</code> for your local Codex usage. If a new shell cannot find the command, repeat the export line.':
+   'Expect <strong>40.0% less</strong> and one fewer pass. Open the printed HTML path to see the comparison. Copy the starter CSV to try your own pairs.';
+  modal(install?'Install Tokenmaxx':'Run Token Cup locally',
+   '<p>'+details+'</p><div class="cmd"><code id="command">'+code+'</code><button id="copy">Copy</button></div>'+
+   '<p>'+help+'</p><a class="action" href="'+repo+(install?'#run-locally':'#for-ai-agents')+'">'+
+   (install?'Installation and usage':'Headless commands for AI agents')+icon('right')+'</a>');
   wireCopy(code);
  }
  function wireCopy(code){
@@ -58,8 +62,9 @@ const publicDemo=(()=>{
  function decorate(){
   const inCup=view==='cup', meta=document.querySelector('.heading .meta');
   if(inCup){
+   document.querySelector('.heading h1').innerHTML='<span class="cupBrand">Tokenmaxx | </span>Token Cup';
    meta.textContent=tab()==='cup'?'Issues 500 · Select the historical fix for each SWE-bench issue from six excerpts or choose none.':tab()==='rules'?'Version 0.3.0 applies to newly registered comparisons.':tab()==='replay'?'Offline simulation with scripted answers, usage and timing.':count()+' open-ended tasks. Astra alone passed more tasks in '+lost()+' of '+open.length+' studies.';
-   document.querySelector('.heading').insertAdjacentHTML('beforeend','<div class="join"><button class="outline" data-join="cup">Run your own Cup</button><button class="install" data-join="install">Install locally'+icon('right')+'</button></div>');
+   document.querySelector('.heading').insertAdjacentHTML('beforeend','<div class="join"><button class="install" data-join="cup">Run Token Cup</button><button class="outline" data-join="install">Install CLI'+icon('right')+'</button></div>');
    for(const btn of document.querySelectorAll('[data-join]'))btn.onclick=()=>setup(btn.dataset.join);
    if(tab()==='cup')issues500.bind();
    if(tab()!=='studies')for(const t of document.querySelectorAll('#screen table')){
@@ -70,7 +75,7 @@ const publicDemo=(()=>{
   $('source').textContent=inCup?(tab()==='replay'?'Simulation':tab()==='rules'?'v0.3.0':'Research'):'Demo';
   $('coverage').textContent='About the data';
   $('source').onclick=$('coverage').onclick=()=>modal('About the data','<p>Usage charts show fictional sessions at illustrative rates. Token Cup shows the published experiment totals, including a synthetic pilot. Dates filter usage only.</p><p>Public rates include the Token Factory Flash 1017 proxy for dedicated DSV4.1. Costs exclude infrastructure, subscriptions and offline grading.</p><a class="action" href="'+archive+'methodology.md">Study methods'+icon('right')+'</a>');
-  $('foot').innerHTML='<a href="'+repo+'">Tokenmaxx on GitHub</a>';
+  $('foot').innerHTML='<a href="'+repo+'">stewtong/Tokenmaxx on GitHub</a>';
  }
  function preview(){
   // Illustrative USD per million new input, cached input and output tokens.

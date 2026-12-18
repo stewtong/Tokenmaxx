@@ -3,7 +3,15 @@
 .install,.cmd button{background:var(--brand);color:var(--paper)}
 .install:hover,.cmd button:hover{color:var(--paper);filter:brightness(1.12)}
 .cmd{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-.cmd code{overflow-wrap:anywhere;flex:1}
+.cmd code{overflow-wrap:anywhere;white-space:pre-wrap;min-width:0;flex:1}
+.cupBrand{color:var(--mut);font-weight:500}
+.join button,.cmd button{min-height:44px}
+.join button:focus-visible,.cmd button:focus-visible{outline:3px solid var(--brand)}
+@media(max-width:540px){
+ .cmd{align-items:stretch;flex-direction:column}
+ .cmd code{font-size:13px;line-height:1.6}
+ .heading h1:has(.cupBrand){font-size:clamp(21px,6.8vw,28px)}
+}
 .hero.race{display:block;padding:22px 32px 24px;background:linear-gradient(116deg,#0c204a,#193c80)}
 .raceTop,.barTitle{justify-content:space-between}
 .race .gold{color:#ffdb83;font-size:15px;font-weight:600}

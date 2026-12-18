@@ -8,7 +8,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PREVIEW = "docs/token-cup.png"
-PREVIEW_SHA = "0f10fe808ead0545e687acaa7c0668f289101a033e315d2044879df441d71e3b"
+PREVIEW_SHA = "e842d2a0297c15a6e7ea2c04f9d251a7a670eda8f29a3c85337bea4483c66331"
 DATA = {
     "research/issues500/summary.json": "58529685767540c3ac5b080ed61109770908fc7900e485c4964fc79886d456f8",
     "benchmarks/public-dataset/scorecard.json": "c0645aee5eba1a6dfe6320d76872976a641d375b0fe484106d471cf9c75ee2f9",

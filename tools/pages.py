@@ -52,7 +52,12 @@ def build():
         if html.count(marker) != 1:
             raise ValueError("Unexpected template")
         html = html.replace(marker, value)
-    html = html.replace("Tokenmaxx | Personal dashboard","Tokenmaxx | Live demo and Token Cup results")
+    html = html.replace("Tokenmaxx | Personal dashboard", "Tokenmaxx | Token Cup")
+    html = html.replace("<title>", (
+        '<meta name="description" content="Explore Token Cup, an offline LLM evaluation '
+        'and model routing benchmark. Compare cost per passing answer, accuracy and p90 latency. '
+        'Try the local CLI with fictional data."><title>'
+    ))
     html = html.replace("<title>",'<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>')
     if RISK.search(html):
         raise ValueError("Inspect the public page for sensitive content")

@@ -10,6 +10,15 @@ from tools import pages
 
 
 class PublicSite(unittest.TestCase):
+    def test_cup_identity_and_commands(self):
+        page = pages.build()
+        self.assertIn("<title>Tokenmaxx | Token Cup</title>", page)
+        self.assertIn('name="description" content="Explore Token Cup', page)
+        self.assertIn('name="referrer" content="no-referrer"', page)
+        self.assertIn("command+' cup --no-open'", page)
+        self.assertIn("uv tool dir --bin", page)
+        self.assertIn("#for-ai-agents", page)
+
     def test_payload(self):
         page = pages.build()
         self.assertEqual(page, pages.build())
