@@ -91,6 +91,10 @@ td button{font-weight:550}
 .row span small{display:inline-block;width:56px;text-align:right}
 .block{margin:0 24px 16px}
 .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#route-totals{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+@media(max-width:540px){
+ #controls .switch:has([data-choice="Full"]){display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+}
 .value{font-size:31px;font-weight:610;letter-spacing:-.04em;margin:7px 0}
 p{line-height:1.6;font-size:14px}
 footer{margin:23px 0 36px;gap:12px;font-size:12px;flex-wrap:wrap}

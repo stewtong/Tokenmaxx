@@ -6,6 +6,16 @@ For the public benchmark, start with the [research archive](../research/README.m
 
 Run `tokenmaxx` after installation. It uses `$CODEX_HOME/sessions` or `~/.codex/sessions` and opens the report in your default browser. Use `tokenmaxx --no-open` on a remote machine. Run it again to refresh. When no sessions are available, the example opens separately and preserves your prior personal report.
 
+### Compressed sessions
+
+Tokenmaxx streams `.jsonl` and `.jsonl.zst` sessions without extracting a second copy to disk. Python 3.14 with Zstandard support can read both formats directly. On Python 3.12 or 3.13, install the optional backport from this checkout in a virtual environment.
+
+```sh
+python3 -m pip install '.[zstd]'
+```
+
+The importer skips symlinks. If a directory contains both `session.jsonl` and `session.jsonl.zst`, choose an import directory containing only one of the pair. Conflicting filenames, damaged archives or missing Zstandard support stop the refresh and preserve your existing report.
+
 ## Usage exports
 
 Choose one local file. These importers accept the layouts below. Check the format when your client changes. All timestamps need a UTC offset or Z unless the source uses Unix milliseconds. Each import writes a standalone report under `~/.local/share/tokenmaxx/<format>/`. Use `--out` to choose a different parent or `--no-open` to print the path.
@@ -50,7 +60,7 @@ Open the printed HTML file in a browser. Select Token Cup, switch between Models
 python3 -B -m tokenmaxx import --sessions "$HOME/.codex/sessions" --zone UTC
 ```
 
-The default range starts 29 calendar days before today and ends at the import time. Add `--since YYYY-MM-DD` for an inclusive local start date or `--until` with an offset-aware ISO timestamp for an exclusive upper bound. The default zone is UTC. Latest day, Last 7 days and Month to date end at the snapshot cutoff. The Run explorer groups requests by session, model and day. Search by the displayed session ID, model or date. Sort by recency, tokens, requests or public cost. Rows with incomplete prices sort last by cost and show their priced subtotal or an Unpriced label.
+The default range starts 29 calendar days before today and ends at the import time. Add `--since YYYY-MM-DD` for an inclusive local start date or `--until` with an offset-aware ISO timestamp for an exclusive upper bound. The default zone is UTC. Run `tokenmaxx --zone America/Los_Angeles` for Pacific calendar days. Personal dashboards open on the last 30 days or the full imported range if shorter. Latest day, Last 7 days and Month to date also end at the snapshot cutoff. The Run explorer groups requests by session, model and day. Search by the displayed session ID, model or date. Sort by recency, tokens, requests or public cost. Rows with incomplete prices sort last by cost and show their priced subtotal or an Unpriced label.
 
 The CLI rebuilds the snapshot on demand. It writes `personal/index.html` and `personal/usage.sqlite` under `~/.local/share/tokenmaxx` or the directory supplied with `--out`. Choose a dedicated location outside the project. Keep the sibling `demo` directory for the sample link. Reimport to refresh. An empty refresh preserves a previous personal report.
 
@@ -58,13 +68,15 @@ The CLI rebuilds the snapshot on demand. It writes `personal/index.html` and `pe
 
 The adapter reads local JSONL files. Each distinct Codex `token_usage_record` response ID counts once at its recorded timestamp. Conflicting duplicates are excluded. The adapter checks input plus output against total. Cached input belongs to input and reasoning belongs to output. Missing breakdowns remain unknown. Cumulative snapshots alone cannot determine request dates, so those files are excluded and identified in Import details. Missing logs mean incomplete coverage. Recorded model names describe the client labels and can include aliases. Comparisons across tokenizers are descriptive.
 
+The overview groups usage by OpenAI Codex, Token Factory and other models. The importer recognizes older Token Factory provider and model pairs for Kimi K3.1 Pro, Flash 1017, Flash 1017 Fast and GLM 5.3 Flash. Unknown labels stay under Other. GLM 5.3 Flash contributes tokens but has no price on the rate card.
+
 Session counts include automated reviews, probes and tests present in the selected directory.
 
 ## How the Savings view works
 
 Each request gets a price before aggregation. The December 17, 2026 rate card in `tokenmaxx/pricing.py` uses [OpenAI standard pricing](https://developers.openai.com/api/docs/pricing/) and the [Token Factory model catalog](https://tokenfactory.nebius.com/model-catalog.md). OpenAI requests above 272,000 input tokens use the [long-context rates](https://developers.openai.com/api/docs/pricing?context-length=long) for the whole request. Cache hits count once, reasoning is part of output and Token Factory cache writes count as uncached input. OpenAI writes with unknown duration remain unpriced. The pricing date applies to the full period. Fees, subscription entitlements and credits are outside the calculation.
 
-The Astra and Sol controls reprice Token Factory calls at the selected alternative's public rates. The comparison preserves the recorded quantities and cache behavior. It cannot establish how many calls a different workflow would have needed. Dedicated DSV4.1 uses the public Flash 1017 base price as a proxy, including when the deployment served 1214. With identical token rates, changing hosting alone has zero price effect. The cache discount compares the priced mix with zero cache hits. Adding that discount to the model difference would compare incompatible baselines.
+The Astra and Sol controls reprice Token Factory calls at the selected alternative's public rates. The comparison preserves the recorded quantities and cache behavior. It cannot establish how many calls a different workflow would have needed. Legacy Turbo (`dsv41-turbo`) used dedicated Flash 1017. Its model row uses Token Factory base pricing and counts once toward the Token Factory total and its dedicated subset. The same rate serves as a proxy for dedicated 1214. With identical token rates, changing hosting alone has zero price effect. The cache discount compares the priced mix with zero cache hits. Adding that discount to the model difference would compare incompatible baselines.
 
 Use `--observer FILE` for optional aggregate endpoint usage. The JSON object must have a `cutoff` equal to the report's ISO end timestamp and a `days` object keyed by Pacific calendar date. Each value is an array of eight integers in this order: observed requests, priced requests, input, cached input, output, long input, long cached input and long output. Token counts cover priced requests only. The final three counts are subsets for requests over 272,000 input tokens. Shared figures appear only for fully represented date ranges. They overlap personal usage.
 

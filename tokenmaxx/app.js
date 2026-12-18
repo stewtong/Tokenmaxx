@@ -33,9 +33,11 @@ const table=(hs,body)=>'<div class="table"><table><thead><tr>'+hs.map(h=>'<th>'+
 const tile=(title,value,note)=>'<div class="box pad"><h3>'+title+'</h3><div class="value">'+value+'</div><p>'+note+'</p></div>';
 const action=(title,id)=>'<button class="action" data-action="'+id+'">'+title+icon('right')+'</button>';
 const link=(title,id)=>'<a class="action" '+(id==='cup'?'data-cup ':'')+'href="#'+id+'">'+title+icon('right')+'</a>';
+const personal=!data.demo&&!data.exportKind;
 const periods={Day:'Latest day',Week:'Last 7 days',Month:'Month to date'};
+if(personal)periods.Full=data.start>addDay(data.end,-29)?'Full range':'Last 30 days';
 const switches=(names,chosen,latest)=>'<div class="switch'+(latest?' cupSwitch':'')+'">'+names.map((n,i)=>'<button data-choice="'+n+'" aria-pressed="'+(n===chosen)+'">'+(periods[n]||n)+(latest&&i===0?' <span class="latestTag">Latest</span>':'')+'</button>').join('')+'</div>';
-let period=data.exportKind?'Month':'Week',view='overview',track=data.competition?.cross?'Sol':data.competition?.semantic?'Semantic':data.competition?.guarded?'Guarded':data.competition?.selective?'Selective':data.competition?.language?'Judgment':data.competition?.verified?'Verified':data.competition?.daily?'Daily 100':data.competition?.holdout?'Holdout':data.competition?.routing?.length?'Routing':data.competition?'Models':'Workflows',model='',day='',page=0,from,days,rs,shown;
+let period=personal?'Full':data.exportKind?'Month':'Week',view='overview',track=data.competition?.cross?'Sol':data.competition?.semantic?'Semantic':data.competition?.guarded?'Guarded':data.competition?.selective?'Selective':data.competition?.language?'Judgment':data.competition?.verified?'Verified':data.competition?.daily?'Daily 100':data.competition?.holdout?'Holdout':data.competition?.routing?.length?'Routing':data.competition?'Models':'Workflows',model='',day='',page=0,from,days,rs,shown;
 const end=data.end,defaultTrack=track;
 function modal(title,body){
  $('info').innerHTML='<h2 id="modalTitle">'+title+'</h2>'+body;
@@ -83,8 +85,22 @@ function exportSummary(){
  const priced=rs.filter(r=>r[11]);
  return '<section class="strip">'+tile('Reported cost',priced.length?dollars(sum(priced,r=>r[10])):'Unavailable',priced.length+' of '+rs.length+' rows include cost')+tile('Matched savings','Unknown','Run tokenmaxx cup with paired results')+tile('Data source',data.exportKind,'One local export. Each row is a request.')+'</section>';
 }
+function routeTotals(){
+ const groups={'OpenAI Codex':[],'Token Factory':[],Other:[]};
+ for(const row of rs){
+  const name=row[2];
+  if(isTokenFactory(name))groups['Token Factory'].push(row);
+  else if(/^(gpt-|codex-|o[134])/.test(name))groups['OpenAI Codex'].push(row);
+  else groups.Other.push(row);
+ }
+ const cards=Object.entries(groups).filter(([,rows])=>rows.length).map(([label,rows])=>{
+  const s=stat(rows);
+  return tile(label,short(s.total)+' tokens',fmt(s.calls)+(s.calls===1?' request · ':' requests · ')+fmt(s.total)+' tokens');
+ });
+ return '<div class="strip" id="route-totals">'+cards.join('')+'</div>';
+}
 function overview(){
- return (site?site.preview():data.exportKind?exportSummary():data.demo?'':priceIntro())+chart()+'<div class="split overview">'+models(5)+breakdown(stat(rs))+'</div>'+(site||data.competition?.verified?'':evidence());
+ return (site?site.preview():data.exportKind?exportSummary():data.demo?'':routeTotals()+priceIntro())+chart()+'<div class="split overview">'+models(5)+breakdown(stat(rs))+'</div>'+(site||data.competition?.verified?'':evidence());
 }
 function evidence(){
  if(site)return site.preview();
@@ -163,7 +179,7 @@ function cup(){
 }
 function render(){
  view=Object.hasOwn(labels,location.hash.slice(1))?location.hash.slice(1):site||data.demo||data.competition?'cup':'overview';
- from=period==='Day'?end:period==='Week'?addDay(end,-6):end.slice(0,8)+'01';
+ from=period==='Full'?addDay(end,-29):period==='Day'?end:period==='Week'?addDay(end,-6):end.slice(0,8)+'01';
  if(from<data.start)from=data.start;
  days=[];for(let d=from;d<=end;d=addDay(d,1))days.push(d);
  rs=data.rows.filter(r=>r[1]>=from&&r[1]<=end);
@@ -173,7 +189,7 @@ function render(){
  for(const a of nav.children){
   if(a.hash==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }
- $('controls').innerHTML='<div class="heading"><div><h1>'+labels[view]+'</h1><div class="meta">'+(view==='cup'?'Model and workflow comparisons':(from===end?'':date(from)+' to ')+date(end,true)+' &nbsp; / &nbsp; '+data.zone.replaceAll('_',' '))+'</div></div>'+(view==='cup'?'':switches(['Day','Week','Month'],period))+'</div>';
+ $('controls').innerHTML='<div class="heading"><div><h1>'+labels[view]+'</h1><div class="meta">'+(view==='cup'?'Model and workflow comparisons':(from===end?'':date(from)+' to ')+date(end,true)+' &nbsp; / &nbsp; '+data.zone.replaceAll('_',' '))+'</div></div>'+(view==='cup'?'':switches(Object.keys(periods),period))+'</div>';
  $('screen').className='deck';
  $('screen').innerHTML=view!=='cup'&&!rs.length?'<div class="box pad"><h2>No recorded requests</h2><p>Choose a wider range or import a directory containing Codex request records.</p></div>':({overview,savings,tokens:tokenomics,cup,records,runs})[view]();
  const round=data.competition?.[{'Sol':'cross','Semantic':'semantic','Guarded':'guarded','Selective':'selective','Judgment':'language','Verified':'verified','Daily 100':'daily','Holdout':'holdout'}[track]]??data.competition;

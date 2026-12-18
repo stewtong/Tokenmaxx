@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 from collections import Counter
+from contextlib import contextmanager
 from datetime import datetime
 
 KEYS = (
@@ -15,8 +16,51 @@ KEYS = (
     "total_tokens",
 )
 MODELS = re.compile(
-    r"(?:gpt-\d+(?:\.\d+)?(?:-(?:astra|sol|luna|terra|codex|mini|nano|max|pro|spark|xhigh))*|o[134](?:-mini)?|dsv\d+-(?:dedicated|flash-tf|base-tf)|k\d+-tf|glm-\d+\.\d+-tf|codex-auto-review)"
+    r"(?:gpt-\d+(?:\.\d+)?(?:-(?:astra|sol|luna|terra|codex|mini|nano|max|pro|spark|xhigh))*"
+    r"|o[134](?:-mini)?|dsv\d+-(?:dedicated|flash-tf|base-tf)"
+    r"|k\d+-tf|glm-\d+\.\d+-tf|codex-auto-review|dsv41-turbo|glm-5\.3-flash-tf)"
 )
+ALIASES = {
+    ("dsv41-turbo", "/model"): "dsv41-turbo",
+    ("nebius-tf-usn1", "moonshotai/Kimi-K3.1-Pro"): "k31-tf",
+    ("nebius-tf-usn1", "deepseek-ai/DeepSeek-V4.1-Flash-1017"): "dsv41-base-tf",
+    ("nebius-tf-eu", "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast"): "dsv41-flash-tf",
+    ("nebius-tf-usn1", "zai-org/GLM-5.3-Flash"): "glm-5.3-flash-tf",
+}
+
+
+def model_label(provider, value):
+    if not isinstance(value, str):
+        return "Other"
+    label = ALIASES.get((provider, value), value)
+    return label if MODELS.fullmatch(label) else "Other"
+
+
+class ArchiveError(ValueError):
+    """Safe to display without disclosing session paths or contents."""
+
+
+@contextmanager
+def session_file(path):
+    if path.suffix != ".zst":
+        with path.open("rb") as stream:
+            yield stream
+        return
+    try:
+        from compression import zstd
+    except ImportError:
+        try:
+            from backports import zstd
+        except ImportError:
+            raise ArchiveError(
+                "Reading .jsonl.zst requires Python 3.14+ with Zstandard support "
+                "or the backports.zstd package."
+            ) from None
+    try:
+        with zstd.open(path, "rb") as stream:
+            yield stream
+    except (EOFError, zstd.ZstdError):
+        raise ArchiveError("Invalid or truncated .jsonl.zst session archive.") from None
 
 
 def opaque(value):
@@ -45,14 +89,23 @@ def read(root, start, stop, zone, links=None):
         raise OSError("unreadable directory")
 
     for folder, _, names in sorted(root.walk(on_error=failed)):
+        plain = {
+            n for n in names if n.endswith(".jsonl") and not (folder / n).is_symlink()
+        }
         for name in sorted(names):
             path = folder / name
-            if not name.endswith(".jsonl") or path.is_symlink():
+            if not name.endswith((".jsonl", ".jsonl.zst")) or path.is_symlink():
                 continue
+            if name.endswith(".zst") and name.removesuffix(".zst") in plain:
+                raise ArchiveError(
+                    "Found both plain and compressed copies of a session. "
+                    "Select a directory with one copy per session."
+                )
             issues["files"] += 1
-            sid, model, snapshot, stamp = opaque(name), "Other", None, None
+            sid = opaque(name.removesuffix(".zst"))
+            provider, model, snapshot, stamp = None, "Other", None, None
             has_calls = False
-            with path.open("rb") as f:
+            with session_file(path) as f:
                 for line in f:
                     if not any(
                         k in line
@@ -70,16 +123,15 @@ def read(root, start, stop, zone, links=None):
                         if not isinstance(p, dict):
                             raise ValueError
                         if kind == "session_meta":
+                            provider = p.get("model_provider")
+                            if not isinstance(provider, str):
+                                provider = None
+                            model = "Other"
                             if isinstance(p.get("id"), str) and p["id"]:
                                 sid = opaque(p["id"])
                             continue
                         if kind == "turn_context":
-                            m = p.get("model")
-                            model = (
-                                m
-                                if isinstance(m, str) and MODELS.fullmatch(m)
-                                else "Other"
-                            )
+                            model = model_label(provider, p.get("model"))
                             continue
                         snap = kind == "event_msg" and p.get("type") == "token_count"
                         if not snap and kind != "token_usage_record":
@@ -105,8 +157,7 @@ def read(root, start, stop, zone, links=None):
                         if not isinstance(rid, str) or not rid:
                             issues["missing request ID"] += 1
                             continue
-                        m = p.get("model", model)
-                        m = m if isinstance(m, str) and MODELS.fullmatch(m) else "Other"
+                        m = model_label(provider, p.get("model", model))
                         session = p.get("session_id")
                         key = (
                             opaque(session)

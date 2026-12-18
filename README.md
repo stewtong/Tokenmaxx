@@ -28,7 +28,7 @@ With [uv](https://docs.astral.sh/uv/) and Git on macOS or Linux, run
 uvx --from git+https://github.com/stewtong/Tokenmaxx tokenmaxx
 ```
 
-Tokenmaxx looks for the last 30 days of Codex usage in `$CODEX_HOME/sessions` or `~/.codex/sessions`. It opens a local HTML report with public-rate estimates. If there are no usable sessions, it shows a fictional Cup example. Add `--no-open` to print the path. No model keys or server required.
+Tokenmaxx looks for the last 30 days of Codex usage in `$CODEX_HOME/sessions` or `~/.codex/sessions`. It opens a local HTML report with usage by provider and public-rate estimates. The overview starts on the last 30 days. If there are no usable sessions, it shows a fictional Cup example. Add `--no-open` to print the path. No model keys or server required.
 
 To keep the command installed, run
 
@@ -36,7 +36,7 @@ To keep the command installed, run
 uv tool install git+https://github.com/stewtong/Tokenmaxx
 ```
 
-You can also run `python3 -B -m tokenmaxx` from a checkout with Python 3.12 or newer and the system time zone database. The [local guide](docs/guide.md) covers export formats, personal imports and sealed trials.
+You can also run `python3 -B -m tokenmaxx` from a checkout with Python 3.12 or newer and the system time zone database. For compressed `.jsonl.zst` sessions, use Python 3.14 with Zstandard support or install the optional `zstd` extra on Python 3.12–3.13. The [local guide](docs/guide.md) covers export formats, personal imports and sealed trials.
 
 ## Compare your own workflows
 

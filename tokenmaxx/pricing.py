@@ -19,6 +19,8 @@ TF = {
 }
 DS = "dsv41-dedicated"
 TF[DS] = TF["dsv41-base-tf"]
+# Legacy Turbo served dedicated Flash 1017. Keep the label for historical reports.
+TF["dsv41-turbo"] = TF["dsv41-base-tf"]
 ASTRA = "gpt-6.3-astra"
 SOL = "gpt-6.2-sol"
 OPENAI = {

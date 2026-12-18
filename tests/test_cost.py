@@ -12,6 +12,13 @@ from tokenmaxx.pricing import ASTRA, DS, SOL, calculate, observer, quote
 
 
 class Costs(unittest.TestCase):
+    def test_legacy_turbo_uses_base_not_fast_pricing(self):
+        usage = (1000000, 800000, 10000)
+        self.assertEqual(quote("dsv41-turbo", *usage), 76800000)
+        self.assertEqual(quote("dsv41-turbo", *usage), quote("dsv41-base-tf", *usage))
+        self.assertNotEqual(quote("dsv41-turbo", *usage), quote("dsv41-flash-tf", *usage))
+        self.assertIsNone(quote("glm-5.3-flash-tf", *usage))
+
     def test_capture_preserves_state(self):
         from tokenmaxx.capture import capture
 

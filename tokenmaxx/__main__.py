@@ -24,7 +24,7 @@ from . import (
     semantic,
     verified,
 )
-from .codex import read
+from .codex import ArchiveError, read
 from .demo import fixtures
 
 ROOT = Path(__file__).resolve().parent
@@ -381,6 +381,9 @@ def main():
         if launch:
             quick.show(dest / "index.html", not args.no_open, "#cup" if args.cup else "#overview")
         return 0
+    except ArchiveError as error:
+        print(f"Report failed. {error}", file=sys.stderr)
+        return 1
     except (
         ValueError,
         KeyError,

@@ -6,12 +6,15 @@ function totals(values){
  const keys=['calls','tokens','priced','covered','cost','cold','astra','sol','high','long','miss','hit','out'];
  return Object.fromEntries(keys.map(k=>[k,sum(values,r=>r[k]??0)]));
 }
+function isTokenFactory(model){
+ return model.endsWith('-tf')||Object.hasOwn(data.economics.tf,model);
+}
 function periodCosts(){
  const econ=data.economics;
  const list=econ.groups.filter(x=>x.day>=from&&x.day<=end);
  const by=m=>totals(list.filter(x=>x.model===m));
- const known=totals(list),tf=totals(list.filter(x=>Object.hasOwn(econ.tf,x.model)));
- const dedicated=by('dsv41-dedicated');
+ const known=totals(list),tf=totals(list.filter(x=>isTokenFactory(x.model)));
+ const dedicated=totals(list.filter(x=>x.model==='dsv41-dedicated'||x.model==='dsv41-turbo'));
  const observer=econ.endpoint.filter(x=>x.day>=from&&x.day<=end);
  const shared=observer.length===days.length?totals(observer):null;
  const items=[...new Set(list.map(x=>x.model))].map(m=>[m,by(m)]).sort((a,b)=>b[1].cost-a[1].cost);
@@ -64,13 +67,13 @@ function savings(){
  if(tf.priced){
  out+='<div class="hero finance"><div><h2>Same tokens priced against '+base+'</h2><div class="total">'+moneyDifference(gap)+'</div><div class="gold">'+pct(Math.abs(gap),tf[compare])+' '+gapLabel+' at Token Factory rates</div><p>'+fmt(tf.priced)+' priced calls • '+short(tf.covered)+' tokens</p></div><div>'+moneybar(base,tf[compare],max,'#95b7ff')+moneybar('Token Factory with Flash 1017 proxy',tf.cost,max,'#ffda80')+'<p>This estimate holds tokens and cache hits fixed. Bill savings are unknown. Values are rounded independently.</p></div></div>';
  }else out+='<div class="box pad">No priced Token Factory calls in this window.</div>';
- out+='<div class="strip">'+tile('Priced usage',known.priced?dollars(known.cost):'Unavailable',pct(known.covered,known.tokens)+' coverage · '+short(known.tokens-known.covered)+' tokens excluded')+tile('OpenAI portion',known.priced>tf.priced?dollars(known.cost-tf.cost):'Unavailable',fmt(known.priced-tf.priced)+' priced requests at applicable rates')+tile('Cache discount',known.priced?dollars(known.cold-known.cost):'Unavailable','Compared with all input at the uncached rate. Separate from the model comparison.')+'</div>';
+ out+='<div class="strip">'+tile('Priced usage',known.priced?dollars(known.cost):'Unavailable',pct(known.covered,known.tokens)+' coverage · '+short(known.tokens-known.covered)+' tokens excluded')+tile('OpenAI portion',known.priced>tf.priced?dollars(known.cost-tf.cost):'Unavailable',fmt(known.priced-tf.priced)+(known.priced-tf.priced===1?' priced request':' priced requests')+' at applicable rates')+tile('Cache discount',known.priced?dollars(known.cold-known.cost):'Unavailable','Compared with all input at the uncached rate. Separate from the model comparison.')+'</div>';
  out+=matchedSummary();
  out+='<div class="box pad"><div class="headrow"><h2>Is dedicated DSV4.1 worth it?</h2>'+switches(['This Mac','Shared endpoint'],shared?scope:'This Mac')+'</div>';
  if(sample.priced){
  out+='<div class="decision"><div><h3>Hosting savings are unknown</h3><p>Both routes use the same public rate. This comparison measures the model price difference only.</p></div><div>'+
- row((sample===shared?'Shared endpoint':'Dedicated')+' at the 1017 proxy rate',dollars(sample.cost))+row('Same traffic on '+base,dollars(sample[compare]))+row('Model price difference',dollars(sample[compare]-sample.cost))+row('Priced requests',fmt(sample.priced)+' of '+fmt(sample.calls))+'</div></div>';
- out+='<p class="explain">'+(sample===shared?'Shared observer traffic includes other clients and may include benchmarks. It overlaps this Mac. Never add the two totals.':'This Mac includes local automated traffic. ')+(shared?'':' Full shared coverage is unavailable for this period.')+' Token Factory lists Flash 1017. The dedicated route also served 1214, which has no verified public rate here. All dedicated estimates use 1017 as a proxy.</p>';
+ row((sample===shared?'Shared endpoint':'Dedicated')+' at the 1017 base rate',dollars(sample.cost))+row('Same traffic on '+base,dollars(sample[compare]))+row('Model price difference',dollars(sample[compare]-sample.cost))+row('Priced requests',fmt(sample.priced)+' of '+fmt(sample.calls))+'</div></div>';
+ out+='<p class="explain">'+(sample===shared?'Shared observer traffic includes other clients and may include benchmarks. It overlaps this Mac. Never add the two totals.':'This Mac includes local automated traffic. ')+(shared?'':' Full shared coverage is unavailable for this period.')+' Legacy Turbo (dsv41-turbo) ran on dedicated Flash 1017 and uses the Token Factory 1017 base rate. The same rate estimates dedicated 1214 costs.</p>';
  out+='<p>Token prices alone give no reason to prefer dedicated hosting. Compare latency, reliability and correctness on matched tasks before choosing a route.</p>';
  }else out+='<p>No priced dedicated requests in this period.</p>';
  out+='</div>';

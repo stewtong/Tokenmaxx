@@ -12,6 +12,9 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 
+[project.optional-dependencies]
+zstd = ["backports.zstd; python_version < '3.14'"]
+
 [project.urls]
 Homepage = "https://stewtong.github.io/Tokenmaxx/"
 Source = "https://github.com/stewtong/Tokenmaxx"
