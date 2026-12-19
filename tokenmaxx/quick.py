@@ -66,14 +66,19 @@ def read_pairs(stream):
     return pairs
 
 
-def render(pairs, baseline, candidate, sample):
+def route_stats(pairs):
+    """Return total spend, passes and nearest-rank p90 milliseconds for each route."""
     def stats(i):
         cost = sum(p[i] for p in pairs)
         passed = sum(p[i+2] for p in pairs)
         p90 = sorted(p[i+4] for p in pairs)[math.ceil(len(pairs)*.9)-1]
         return cost, passed, p90
 
-    a, b = stats(0), stats(1)
+    return stats(0), stats(1)
+
+
+def render(pairs, baseline, candidate, sample):
+    a, b = route_stats(pairs)
     lost = sum(p[2] > p[3] for p in pairs)
     gained = sum(p[2] < p[3] for p in pairs)
     diff = a[0] - b[0]

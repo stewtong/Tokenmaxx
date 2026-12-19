@@ -77,7 +77,10 @@
 }
 @media(max-width:380px){.rank{display:none}.standings td,.standings th,.studyLink{font-size:11px}.join button{padding:8px}}
 @media print{.race p,.race span,.race strong,.race label,#study{color:black!important}.join{display:none}.costBar,.costKey i,.mini i{print-color-adjust:exact}}
-.cupTabs{display:flex;align-items:center;gap:4px;background:var(--soft);border-radius:12px;padding:4px;width:fit-content;border:1px solid var(--line)}
+.cupTabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:var(--soft);border-radius:12px;padding:4px;width:fit-content;max-width:100%;border:1px solid var(--line)}
+.ixcard .cmd{margin-top:14px}
+.ixswitch.csvSwitch{width:fit-content;max-width:100%;border:1px solid var(--line)}
+.csvSwitch button{flex:auto}
 .cupTabs a{border-radius:9px;padding:9px 17px;font-weight:600;color:var(--mut)}
 .cupTabs a[aria-current],.cupTabs a:hover{background:var(--paper);color:var(--brand);box-shadow:0 1px 3px #0d204114}
 .race h2.versus{color:white;font-size:21px;letter-spacing:-.03em;margin:6px 0 16px}
@@ -114,7 +117,9 @@
  .evidenceNote{font-size:12px;gap:6px}
  .race .gold{font-size:12px}
  .cupTabs{width:100%;gap:2px}
- .cupTabs a{flex:auto;text-align:center;padding:8px 2px;font-size:clamp(10px,3vw,13px);white-space:nowrap}
+ .cupTabs a{flex:auto;text-align:center;padding:9px 6px;font-size:13px;white-space:nowrap}
+ .ixcard .cmd{flex-wrap:wrap}
+ .ixcard .cmd code{flex-basis:100%}
  .sim h2{font-size:24px}
  .hero.sim{gap:13px}
  .rules .row{gap:5px}

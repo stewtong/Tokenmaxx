@@ -24,7 +24,21 @@ class PublicSite(unittest.TestCase):
         self.assertEqual(page, pages.build())
         match = re.search(r'<script id="payload" type="application/json">(.*?)</script>', page)
         data = json.loads(match[1])
-        self.assertEqual(set(data), {"demo", "zone", "start", "end", "rows", "studies", "replay", "ceiling", "issues", "lossBounds"})
+        self.assertEqual(set(data), {"demo", "zone", "start", "end", "rows", "studies", "replay", "ceiling", "issues", "lossBounds", "examples"})
+        self.assertEqual(list(data["examples"]), ["fallback", "saved", "latency"])
+        for name, tasks, spend, passes, p90 in (
+            ("fallback", 4, .32, 4, 1400), ("saved", 4, .32, 3, 900),
+            ("latency", 10, .60, 10, 2400),
+        ):
+            example = data["examples"][name]
+            self.assertEqual(example["tasks"], tasks)
+            self.assertEqual(len(example["csv"].splitlines()), tasks + 1)
+            self.assertEqual(example["routes"], [
+                {"usd": tasks / 10, "passed": tasks, "p90": 1000},
+                {"usd": spend, "passed": passes, "p90": p90},
+            ])
+        with self.assertRaises(ValueError):
+            pages.examples(b"No examples")
         self.assertIs(data["demo"], True)
         self.assertEqual(data["zone"], "UTC")
         self.assertEqual(data["rows"], pages.sample()["rows"])

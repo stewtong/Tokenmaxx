@@ -1,13 +1,16 @@
 """Build one self-contained public page. Never read a report or session directory."""
 
 import argparse
+import io
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from benchmarks.runner.ceiling import analyze
 from benchmarks.runner.issues import compare
 from tokenmaxx.demo import fixtures
+from tokenmaxx.quick import read_pairs, route_stats
 from tools.release import ROOT, RISK, collect
 
 
@@ -29,6 +32,22 @@ def sample():
     return dict(demo=True, zone="UTC", start=start.date().isoformat(), end=end.date().isoformat(), rows=rows)
 
 
+def examples(document):
+    """Use only the three reviewed CSV blocks, scored by the CLI."""
+    blocks = re.findall(r"^```csv\n(.*?)^```$", document.decode(), re.M | re.S)
+    result = {}
+    for name, csv in zip(("fallback", "saved", "latency"), blocks, strict=True):
+        pairs = read_pairs(io.StringIO(csv))
+        result[name] = {
+            "csv": csv, "tasks": len(pairs),
+            "routes": [
+                {"usd": float(cost), "passed": passed, "p90": ms}
+                for cost, passed, ms in route_stats(pairs)
+            ],
+        }
+    return result
+
+
 def build():
     # Use the bytes verified by the release checker, including the pinned data digest.
     files = collect(ROOT)
@@ -39,7 +58,10 @@ def build():
     replay = json.loads(files["benchmarks/public-dataset/scorecard.json"])
     if replay["simulated"] is not True or any(r["award"] for r in replay["results"].values()):
         raise ValueError("Only the public simulation can be embedded")
-    payload = json.dumps(dict(sample(), issues=issues, lossBounds=bounds, studies=studies, replay=replay, ceiling=ceiling), separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
+    payload = json.dumps(dict(
+        sample(), issues=issues, lossBounds=bounds, studies=studies, replay=replay,
+        ceiling=ceiling, examples=examples(files["docs/examples.md"]),
+    ), separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
     html = files["tokenmaxx/index.html"].decode()
     style = files["tokenmaxx/style.css"] + b"\n" + files["tools/site.css"] + b"\n" + files["tools/issues.css"]
     # Share the local viewer but supply only the public results renderer.
@@ -56,7 +78,7 @@ def build():
     html = html.replace("<title>", (
         '<meta name="description" content="Explore Token Cup, an offline LLM evaluation '
         'and model routing benchmark. Compare cost per passing answer, accuracy and p90 latency. '
-        'Try the local CLI with fictional data."><title>'
+        'Try CSV examples for fallback costs, saved runs and latency regressions."><title>'
     ))
     html = html.replace("<title>",'<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>')
     if RISK.search(html):

@@ -2,9 +2,11 @@
 
 [![Offline checks](https://github.com/stewtong/Tokenmaxx/actions/workflows/check.yml/badge.svg)](https://github.com/stewtong/Tokenmaxx/actions/workflows/check.yml) [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**Find out what a correct answer costs.** Tokenmaxx is a local dashboard and CLI for offline LLM evaluation. Use Token Cup, its model routing benchmark, to compare cost per passing answer, accuracy and p90 latency on the same tasks. If a cheap model fails and a second model finishes the job, count both calls.
+**Does a cheaper model still save money after retries?** Token Cup is the offline LLM routing benchmark in Tokenmaxx. Give it a CSV of two model runs on the same tasks. It compares cost per passing answer, accuracy and p90 latency.
 
-[Explore Token Cup](https://stewtong.github.io/Tokenmaxx/#cup) · [Try the sample](#try-the-sample) · [Analyze your usage](#run-locally) · [For AI agents](#for-ai-agents)
+You supply the grades, costs and timings. The CLI builds a local HTML report without calling a model or uploading your results.
+
+[Explore Token Cup](https://stewtong.github.io/Tokenmaxx/#cup) · [Try the sample](#try-the-sample) · [Worked examples](#compare-saved-llm-runs) · [For AI agents](#for-ai-agents)
 
 ## Why saving 45.62% wasn’t enough
 
@@ -36,6 +38,16 @@ Expect `40.0% less` and paths to the starter CSV and HTML report. Omit `--no-ope
 | p90 time | 5.6 s | 4.9 s |
 
 The candidate costs **40% less overall**. It also misses one task. Divide each total by the number of passes and the savings drop to **20% per pass**.
+
+## Compare saved LLM runs
+
+[Try three worked examples](https://stewtong.github.io/Tokenmaxx/#examples) or [run them locally](docs/examples.md). Each uses fictional data.
+
+| Question | What the comparison shows |
+|---|---|
+| [Does model fallback save money?](docs/examples.md#count-both-calls) | Two retries cut the savings from a projected 70% to 20%. All four tasks pass. |
+| [Which run costs less per correct answer?](docs/examples.md#compare-saved-results) | A 20% cut in spend raises cost per pass from 10 cents to 10.67 cents when one answer fails. |
+| [Did the model get slower?](docs/examples.md#check-for-a-latency-regression) | Eight of ten answers arrive faster, yet p90 latency rises from 1 to 2.4 seconds. |
 
 ## Run locally
 

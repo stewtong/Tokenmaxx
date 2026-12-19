@@ -28,8 +28,9 @@ const publicDemo=(()=>{
  const source='git+'+repo+'@v0.4.0';
  const command='uvx --from '+source+' tokenmaxx';
  const protocol=repo+'/blob/main/benchmarks/protocol.md';
- const tab=()=>['#studies','#replay','#rules'].includes(location.hash)?location.hash.slice(1):'cup';
- const tabs=()=>'<div class="cupTabs" role="group" aria-label="Evidence">'+[['cup','Issues 500'],['studies','Earlier studies'],['replay','Public replay'],['rules','Award rules']].map(([id,name])=>'<a href="#'+id+'" '+(tab()===id?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</div>';
+ const sections=[['cup','Issues 500'],['examples','CSV examples'],['studies','Earlier studies'],['replay','Public replay'],['rules','Award rules']];
+ const tab=()=>sections.find(([id])=>location.hash==='#'+id)?.[0]||'cup';
+ const tabs=()=>'<div class="cupTabs" role="group" aria-label="Evidence">'+sections.map(([id,name])=>'<a href="#'+id+'" '+(tab()===id?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</div>';
  const title=k=>({language:'Format check',cross:'Sol review',semantic:'Self-review',selective:'Selective',guarded:'Guarded'})[k]||studies[k][0];
  const count=()=>sum(open,k=>data.studies[k].tasks);
  const lost=()=>open.filter(k=>passes(result(k))<0).length;
@@ -53,10 +54,10 @@ const publicDemo=(()=>{
    (install?'Installation and usage':'Headless commands for AI agents')+icon('right')+'</a>');
   wireCopy(code);
  }
- function wireCopy(code){
-  $('copy').onclick=async()=>{
-   try{await navigator.clipboard.writeText(code);$('copy').textContent='Copied'}
-   catch{const r=document.createRange();r.selectNodeContents($('command'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Selected'}
+ function wireCopy(code,button=$('copy'),text=$('command')){
+  button.onclick=async()=>{
+   try{await navigator.clipboard.writeText(code);button.textContent='Copied'}
+   catch{const r=document.createRange();r.selectNodeContents(text);getSelection().removeAllRanges();getSelection().addRange(r);button.textContent='Selected'}
   };
  }
  function decorate(){
@@ -67,12 +68,21 @@ const publicDemo=(()=>{
    document.querySelector('.heading').insertAdjacentHTML('beforeend','<div class="join"><button class="install" data-join="cup">Run Token Cup</button><button class="outline" data-join="install">Install CLI'+icon('right')+'</button></div>');
    for(const btn of document.querySelectorAll('[data-join]'))btn.onclick=()=>setup(btn.dataset.join);
    if(tab()==='cup')issues500.bind();
+   if(tab()==='examples'){
+    meta.textContent='Compare saved LLM runs offline. These fictional tasks illustrate the math and cannot earn a Cup.';
+    for(const btn of document.querySelectorAll('[data-example]'))btn.onclick=()=>{
+     example=btn.dataset.example;
+     render();
+     document.querySelector('[data-example="'+example+'"]').focus({preventScroll:true});
+    };
+    wireCopy($('csvCommand').textContent,$('csvCopy'),$('csvCommand'));
+   }
    if(tab()!=='studies')for(const t of document.querySelectorAll('#screen table')){
     t.classList.add('mobileRows');
     for(const r of t.tBodies[0].rows)for(const cell of r.cells)cell.dataset.label=t.tHead.rows[0].cells[cell.cellIndex].textContent;
    }
   }else meta.textContent='Synthetic usage · '+meta.textContent;
-  $('source').textContent=inCup?(tab()==='replay'?'Simulation':tab()==='rules'?'v0.3.0':'Research'):'Demo';
+  $('source').textContent=inCup?({replay:'Simulation',examples:'Fictional',rules:'v0.3.0'}[tab()]||'Research'):'Demo';
   $('coverage').textContent='About the data';
   $('source').onclick=$('coverage').onclick=()=>modal('About the data','<p>Usage charts show fictional sessions at illustrative rates. Token Cup shows the published experiment totals, including a synthetic pilot. Dates filter usage only.</p><p>Public rates include the Token Factory Flash 1017 proxy for dedicated DSV4.1. Costs exclude infrastructure, subscriptions and offline grading.</p><a class="action" href="'+archive+'methodology.md">Study methods'+icon('right')+'</a>');
   $('foot').innerHTML='<a href="'+repo+'">stewtong/Tokenmaxx on GitHub</a>';
@@ -159,8 +169,44 @@ const publicDemo=(()=>{
    table(['Study','Lost passes','Gained passes','Best p for quality','Best p for completion','Original Cup'],rows)+
    '<p class="explain">The published results retain their original rules. These checks use public counts. Private answers cannot be regraded from the totals.</p></section>';
  }
+ const examples={
+  fallback:{label:'Fallback costs',names:['Direct','Fallback'],
+   title:'Does fallback still save money?',
+   reason:'Four first attempts cost 12¢. Tasks 2 and 4 each need a second call at 10¢. Counting both calls cuts the apparent savings from 70% to 20%.'},
+  saved:{label:'Saved runs',names:['Original','Smaller'],
+   title:'Which run costs less per correct answer?',
+   reason:'The smaller model fails task 2. Divide its 32¢ by three passes and each success costs 10.67¢, up from 10¢. Keep failed attempts in the total.'},
+  latency:{label:'Latency regression',names:['Original','Optimized'],
+   title:'Did faster typical answers hide a slowdown?',
+   reason:'Eight answers take just 600 ms. The last two take 2,400 ms each. For ten tasks, the ninth fastest answer sets p90.'}
+ };
+ let example='fallback';
+ function workedExample(){
+  const {names,title,reason}=examples[example];
+  const {tasks,routes,csv}=data.examples[example], [a,b]=routes;
+  const metric=(name,value,note)=>'<div><span>'+name+'</span><strong>'+value+'</strong><span>'+note+'</span></div>';
+  const download=example+'.csv';
+  const choose=Object.entries(examples).map(([id,x])=>
+   '<button data-example="'+id+'" aria-pressed="'+(id===example)+'">'+x.label+'</button>').join('');
+  const row=(r,i)=>'<tr><td>'+names[i]+'</td><td>'+money(r.usd)+'</td><td>'+r.passed+'/'+tasks+'</td><td>'+
+   (r.passed?(100*r.usd/r.passed).toFixed(2)+'¢':'No passes')+'</td><td>'+fmt(r.p90)+' ms</td></tr>';
+  const cmd=command+' cup '+download+' --baseline '+names[0]+' --candidate '+names[1]+' --out '+example+' --no-open';
+  return '<div class="ixswitch csvSwitch" role="group" aria-label="Choose an example">'+choose+'</div>'+
+   '<section class="ixhero" aria-live="polite"><h2 class="ixstamp">'+title+'</h2><div class="ixnumbers">'+
+   metric('Total savings',Math.round(100*(1-b.usd/a.usd))+'%',money(a.usd-b.usd)+' saved on '+money(a.usd))+
+   metric('Accuracy',pct(b.passed,tasks),b.passed+' of '+tasks+' passed vs '+a.passed+' before')+
+   metric('Change in p90 time',(b.p90>a.p90?'+':'')+fmt(b.p90-a.p90)+' ms',fmt(b.p90)+' ms vs '+fmt(a.p90)+' ms')+
+   '</div><p>'+reason+'</p></section>'+
+   '<div class="box"><div class="cap"><h2>Fictional results</h2><a class="action" download="'+download+'" href="data:text/csv;charset=utf-8,'+encodeURIComponent(csv)+'">Download CSV</a></div>'+
+   '<div class="table"><table><thead><tr><th>Route</th><th>Spend</th><th>Passed</th><th>Cost per pass</th><th>p90 time</th></tr></thead><tbody>'+
+   routes.map(row).join('')+'</tbody></table></div></div>'+
+   '<section class="box pad ixcard"><h2>Run this example locally</h2><p>Download <b>'+download+'</b>. In that folder, run this command with uv and Git. Open the printed HTML path.</p>'+
+   '<div class="cmd"><code id="csvCommand">'+cmd+'</code><button id="csvCopy">Copy</button></div>'+
+   '<a class="action" href="'+repo+'/blob/main/docs/examples.md">See the rows and calculations'+icon('right')+'</a></section>';
+ }
  function cup(){
   if(tab()==='cup')return tabs()+issues500.view(data.issues,archive);
+  if(tab()==='examples')return tabs()+workedExample();
   if(tab()==='replay')return tabs()+replay();
   if(tab()==='rules')return tabs()+rules();
   const d=data.studies[current], c=result(current);

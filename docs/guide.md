@@ -54,6 +54,8 @@ task,baseline_usd,candidate_usd,baseline_pass,candidate_pass,baseline_ms,candida
 
 Run `tokenmaxx cup pairs.csv --baseline Direct --candidate Reviewed`. The HTML omits task IDs. Savings equal one minus candidate cost divided by baseline cost, using all rows. The p90 is the observed time at the rounded-up 90% rank for each route. A lost pass means only the baseline passed. A gain means only the candidate passed. The comparison describes your sample and makes no statistical award. The sealed study workflow below has separate evidence requirements.
 
+See [three CSV examples](examples.md) for fallback costs, saved evaluation results and a p90 latency regression.
+
 ## Run the offline demo
 
 Use Python 3.12 or newer with a system IANA time zone database. From the project root, run the following command. The source checkout uses only the Python standard library.

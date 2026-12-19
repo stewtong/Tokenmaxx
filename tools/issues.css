@@ -41,7 +41,9 @@ p+.ixswitch{margin-top:16px}
 @media(max-width:1160px){.ixgrid{grid-template-columns:1.4fr 1fr}.ixcols,.ixchart button{grid-template-columns:102px 1fr 64px 56px 80px;gap:6px;padding:8px}.ixaxis{padding:0;text-align:center}}
 @media(max-width:990px){.ixgrid{grid-template-columns:1fr}.ixnumbers>div+div{padding-left:16px}.ixnumbers>div{font-size:13px}}
 @media(max-width:680px){
- .cupTabs{display:grid;grid-template-columns:1fr 1fr}.cupTabs a{font-size:13px}
+ .cupTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ .cupTabs a{grid-column:span 2;font-size:clamp(11px,3.2vw,13px);padding:10px 1px}
+ .cupTabs a:nth-child(-n+2){grid-column:span 3}
  .ixhero,.ixcard{padding:18px}.ixhero .ixrow{font-size:12px}.ixstamp{font-size:14px}
  .ixnumbers{grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
  .ixnumbers>div:first-child{grid-column:1/-1}.ixnumbers>div:nth-child(2){border:none;padding:0}
