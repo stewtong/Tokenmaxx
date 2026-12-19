@@ -42,6 +42,8 @@ timestamp,model,input,cached,output,cost_usd
 
 Export rows get local row labels. Session counts in this view count rows. Model labels, time, counts and supplied prices can still identify a run. Keep the report private.
 
+Export reports open on the full imported date range. Use Latest day, Last 7 days or Month to date to narrow the view, and Full range to restore all imported rows and their supplied costs.
+
 ## Compare your own models
 
 Use `tokenmaxx cup` for a fictional example and a CSV starter. It creates the template once and leaves your edits alone. Copy it to a private directory and replace all example rows. Use unique task IDs and positive integer milliseconds. A pass is 1 and a failure is 0. Choose the same acceptance test and timeout for both routes. Record full elapsed time and spend for failures too.
