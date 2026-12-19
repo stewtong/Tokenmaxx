@@ -4,6 +4,8 @@ Tokenmaxx reads a directory you select and writes a local HTML report and SQLite
 
 The default command looks in the local Codex sessions directory. It opens the report with your system browser unless you pass `--no-open`. Downloads during installation use the network. Export commands only read the file you select. Paired CSV reports keep the route names and numerical totals and omit task IDs. Model labels, costs and timing in all local reports can be identifying.
 
+The `fanout` command reads only the selected usage exports and optional grades CSV. It writes a separate HTML file under `fanout/index.html` in the output directory. It keeps batch IDs, job numbers, model and route labels, timings, status codes, counts and grade totals. It does not open worker answers, job inputs or Codex histories. Keep grades outside your repositories.
+
 ## What can identify a run?
 
 Even without a prompt, a timestamp, model, usage amount, source fingerprint or session digest can link two records. An HTML report embeds its data. Treat screenshots, databases, exports, prompts, completion text, review notes, keys, local instructions and every file in a trial directory as private. Logs may contain credentials. Never submit them in issues, pull requests or CI artifacts.

@@ -224,6 +224,9 @@ def main():
     if sys.argv[1:2] == ["benchmark"]:
         from . import benchmark
         return benchmark.command(sys.argv[2:])
+    if sys.argv[1:2] == ["fanout"]:
+        from . import fanout
+        return fanout.command(sys.argv[2:])
     if sys.argv[1:2] == ["cup"]:
         return quick.command(sys.argv[2:])
     parser = argparse.ArgumentParser(
@@ -231,7 +234,7 @@ def main():
     )
     parser.add_argument("mode", nargs="?", default="start",
                         choices=["start", "demo", "import", "cup", "claude", "cursor", "opencode", "csv"],
-                        help="Start finds local Codex sessions. Use cup --help for a CSV or benchmark --help for the registered protocol. Use calibrate --help for blind reviews.")
+                        help="Start finds local Codex sessions. Use fanout --help for tf-fanout exports, cup --help for a CSV or benchmark --help for the registered protocol. Use calibrate --help for blind reviews.")
     parser.add_argument("file", nargs="?", type=Path, help="One usage export for claude, cursor, opencode or csv")
     parser.add_argument("--no-open", action="store_true", help="Print the output path without opening a browser")
     parser.add_argument("--sessions", type=Path)
