@@ -25,7 +25,7 @@ const publicDemo=(()=>{
  const passes=c=>c.route.correct-c.astra.correct;
  const signed=n=>(n>0?'+':'')+n;
  const result=k=>{const s=data.studies[k];return s.primary||s.selected_in_sample||s.solo};
- const source='git+'+repo+'@v0.4.0';
+ const source='git+'+repo+'@v0.4.1';
  const command='uvx --from '+source+' tokenmaxx';
  const protocol=repo+'/blob/main/benchmarks/protocol.md';
  const sections=[['cup','Issues 500'],['examples','CSV examples'],['studies','Earlier studies'],['replay','Public replay'],['rules','Award rules']];

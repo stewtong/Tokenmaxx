@@ -25,7 +25,7 @@ No route won. We reconstructed each route from measured calls on the same issues
 Run Token Cup from [stewtong/Tokenmaxx](https://github.com/stewtong/Tokenmaxx) with [uv](https://docs.astral.sh/uv/) and Git on macOS or Linux. This one-off command uses fictional data. It needs no API keys and leaves your browser closed.
 
 ```sh
-uvx --from git+https://github.com/stewtong/Tokenmaxx@v0.4.0 tokenmaxx cup --no-open
+uvx --from git+https://github.com/stewtong/Tokenmaxx@v0.4.1 tokenmaxx cup --no-open
 ```
 
 Expect `40.0% less` and paths to the starter CSV and HTML report. Omit `--no-open` to see the report in your browser.
@@ -54,7 +54,7 @@ The candidate costs **40% less overall**. It also misses one task. Divide each t
 Run both lines in the same shell. The second puts the installed CLI on `PATH`, even when `uv` warns that the directory is missing.
 
 ```sh
-uv tool install git+https://github.com/stewtong/Tokenmaxx@v0.4.0
+uv tool install git+https://github.com/stewtong/Tokenmaxx@v0.4.1
 export PATH="$(uv tool dir --bin):$PATH"
 ```
 
@@ -89,8 +89,8 @@ With Python 3.12+, uv and Git, run this block in one shell. The first scores fou
 
 ```sh
 OUT="$(mktemp -d)"
-uvx --from git+https://github.com/stewtong/Tokenmaxx@v0.4.0 tokenmaxx cup --no-open --out "$OUT"
-uvx --from git+https://github.com/stewtong/Tokenmaxx@v0.4.0 tokenmaxx cup "$OUT/sample/pairs.csv" --no-open --out "$OUT"
+uvx --from git+https://github.com/stewtong/Tokenmaxx@v0.4.1 tokenmaxx cup --no-open --out "$OUT"
+uvx --from git+https://github.com/stewtong/Tokenmaxx@v0.4.1 tokenmaxx cup "$OUT/sample/pairs.csv" --no-open --out "$OUT"
 ```
 
 Check both exit codes and look for `40.0% less` in stdout. Under `$OUT`, verify `sample/index.html`, `sample/pairs.csv` and `comparison/index.html`. The second run says “Private comparison” because it read a file. The rows are still fictional.
