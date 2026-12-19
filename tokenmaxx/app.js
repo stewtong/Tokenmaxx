@@ -36,8 +36,9 @@ const link=(title,id)=>'<a class="action" '+(id==='cup'?'data-cup ':'')+'href="#
 const personal=!data.demo&&!data.exportKind;
 const periods={Day:'Latest day',Week:'Last 7 days',Month:'Month to date'};
 if(personal)periods.Full=data.start>addDay(data.end,-29)?'Full range':'Last 30 days';
+if(data.exportKind)periods.All='Full range';
 const switches=(names,chosen,latest)=>'<div class="switch'+(latest?' cupSwitch':'')+'">'+names.map((n,i)=>'<button data-choice="'+n+'" aria-pressed="'+(n===chosen)+'">'+(periods[n]||n)+(latest&&i===0?' <span class="latestTag">Latest</span>':'')+'</button>').join('')+'</div>';
-let period=personal?'Full':data.exportKind?'Month':'Week',view='overview',track=data.competition?.cross?'Sol':data.competition?.semantic?'Semantic':data.competition?.guarded?'Guarded':data.competition?.selective?'Selective':data.competition?.language?'Judgment':data.competition?.verified?'Verified':data.competition?.daily?'Daily 100':data.competition?.holdout?'Holdout':data.competition?.routing?.length?'Routing':data.competition?'Models':'Workflows',model='',day='',page=0,from,days,rs,shown;
+let period=personal?'Full':data.exportKind?'All':'Week',view='overview',track=data.competition?.cross?'Sol':data.competition?.semantic?'Semantic':data.competition?.guarded?'Guarded':data.competition?.selective?'Selective':data.competition?.language?'Judgment':data.competition?.verified?'Verified':data.competition?.daily?'Daily 100':data.competition?.holdout?'Holdout':data.competition?.routing?.length?'Routing':data.competition?'Models':'Workflows',model='',day='',page=0,from,days,rs,shown;
 const end=data.end,defaultTrack=track;
 function modal(title,body){
  $('info').innerHTML='<h2 id="modalTitle">'+title+'</h2>'+body;
@@ -179,7 +180,7 @@ function cup(){
 }
 function render(){
  view=Object.hasOwn(labels,location.hash.slice(1))?location.hash.slice(1):site||data.demo||data.competition?'cup':'overview';
- from=period==='Full'?addDay(end,-29):period==='Day'?end:period==='Week'?addDay(end,-6):end.slice(0,8)+'01';
+ from=period==='All'?data.start:period==='Full'?addDay(end,-29):period==='Day'?end:period==='Week'?addDay(end,-6):end.slice(0,8)+'01';
  if(from<data.start)from=data.start;
  days=[];for(let d=from;d<=end;d=addDay(d,1))days.push(d);
  rs=data.rows.filter(r=>r[1]>=from&&r[1]<=end);
